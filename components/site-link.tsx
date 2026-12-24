@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import type { ComponentProps } from "react";
 
 /** The site from left to right. Later pages slide in from the right. */
-const pageOrder = ["/", "/portfolio", "/contact"];
+const pageOrder = ["/", "/about", "/portfolio", "/contact"];
 
 type SiteLinkProps = ComponentProps<typeof Link> & { href: string };
 
 /** A link that tells the page transition which way the visitor is going. */
-export function SiteLink({ href, ...props }: SiteLinkProps) {
+export function SiteLink({ href, onNavigate, ...props }: SiteLinkProps) {
   const from = pageOrder.indexOf(usePathname());
   const to = pageOrder.indexOf(href.split("#")[0]);
   const changesPage = from !== -1 && to !== -1 && from !== to;
@@ -27,7 +27,14 @@ export function SiteLink({ href, ...props }: SiteLinkProps) {
   return (
     <Link
       href={href}
-      onNavigate={scrollToSection}
+      onNavigate={(event) => {
+        onNavigate?.(event);
+        // A scroll still gliding here would carry on into the next page.
+        if (changesPage) {
+          window.scrollTo({ top: window.scrollY, behavior: "instant" });
+        }
+        scrollToSection();
+      }}
       transitionTypes={
         changesPage ? [to > from ? "nav-forward" : "nav-back"] : undefined
       }

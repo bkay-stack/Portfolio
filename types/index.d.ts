@@ -18,14 +18,28 @@ export type Profile = {
   available?: boolean;
   /** Leave out until confirmed. The contact page shows it as the main button. */
   email?: string;
-  codingSince: number;
   about: string;
 };
 
+export type TechName =
+  | "TypeScript"
+  | "React"
+  | "Next.js"
+  | "Tailwind"
+  | "PostgreSQL"
+  | "Vercel";
+
 export type Intro = {
   headline: { lead: string; emphasis: string };
-  text: string;
-  tags: { label: string; highlight?: boolean }[];
+  text: string[];
+  stack: TechName[];
+};
+
+export type About = {
+  headline: { lead: string; emphasis: string };
+  text: string[];
+  /** What you are building at the moment. */
+  now: { title: string; text: string; href: string };
 };
 
 export type Contact = {

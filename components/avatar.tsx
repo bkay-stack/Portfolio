@@ -4,7 +4,7 @@ import { ViewTransition } from "react";
 import { profile } from "@/constants";
 import { cn } from "@/lib/utils";
 
-/** The framed portrait. It travels between the landing page and the hero. */
+/** The framed portrait. It travels between the pages that show it. */
 export function Avatar({ className }: { className?: string }) {
   return (
     <ViewTransition name="avatar" share="morph" default="none">

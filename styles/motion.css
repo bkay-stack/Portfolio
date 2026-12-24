@@ -107,6 +107,11 @@
       rotate: -8deg;
     }
 
+    .tech-key:hover svg {
+      rotate: -12deg;
+      scale: 1.2;
+    }
+
     .press-ink:hover .wiggle-art {
       rotate: -1.5deg;
     }
@@ -126,11 +131,26 @@
     animation-delay: 140ms;
   }
 
-  /* One pill glides between the navbar links. */
-  .nav-pill {
+  /* The highlight glides between the navbar links. */
+  .nav-highlight {
+    transition: clip-path 300ms var(--ease-ink);
+  }
+
+  /* The keycaps sit a little crooked, and tap twice along the row. */
+  .tech-key {
+    rotate: -2deg;
+    animation: key-tap 1600ms var(--ease-ink) 2;
+  }
+  .tech-key:nth-child(even) {
+    rotate: 2deg;
+  }
+  .tech-key:hover {
+    rotate: 0deg;
+  }
+  .tech-key svg {
     transition:
-      translate 350ms var(--ease-ink),
-      width 350ms var(--ease-ink);
+      rotate 200ms var(--ease-ink),
+      scale 200ms var(--ease-ink);
   }
 
   /* A small wave from the "Hey!" tag once the hero has settled. */
@@ -139,13 +159,14 @@
   }
 
   /*
-   * Sections ease in as they scroll into view. The scroll position drives it,
-   * so nothing waits on JavaScript. Older browsers simply show the content.
+   * Sections drift up as they scroll into view, and never look half faded.
+   * The scroll position drives it, so nothing waits on JavaScript. Older
+   * browsers simply show the content.
    */
   @supports (animation-timeline: view()) {
     @media screen {
       .reveal-group > * {
-        animation: rise-in linear backwards;
+        animation: drift-up linear backwards;
         animation-timeline: view();
         animation-range: entry 0px entry 160px;
       }
@@ -155,7 +176,7 @@
 
 /*
  * Page changes. The old page leaves quickly, the new one slides in after it,
- * and the avatar travels between the landing page and the portfolio.
+ * and the avatar travels between the pages that show it.
  */
 ::view-transition {
   pointer-events: none;
@@ -169,7 +190,7 @@
 ::view-transition-group(site-header) {
   z-index: 2;
 }
-/* The live navbar stays on top, so its pill can keep gliding. */
+/* The live navbar stays on top, so its highlight can keep gliding. */
 ::view-transition-old(site-header) {
   animation: none;
   opacity: 0;
@@ -188,16 +209,16 @@
 
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(.morph) {
-    animation-duration: 400ms;
+    animation-duration: 370ms;
     animation-timing-function: var(--ease-ink);
   }
   ::view-transition-old(.nav-forward),
   ::view-transition-old(.nav-back) {
-    animation: page-out 160ms ease both;
+    animation: page-out 110ms ease both;
   }
   ::view-transition-new(.nav-forward),
   ::view-transition-new(.nav-back) {
-    animation: page-in 340ms var(--ease-ink) 60ms both;
+    animation: page-in 280ms var(--ease-ink) 90ms both;
   }
   ::view-transition-old(.nav-forward),
   ::view-transition-new(.nav-back) {
@@ -235,6 +256,25 @@
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@keyframes drift-up {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+@keyframes key-tap {
+  12% {
+    transform: translateY(-8px);
+  }
+  26% {
+    transform: translateY(2px);
+  }
+  36%,
+  100% {
+    transform: none;
   }
 }
 

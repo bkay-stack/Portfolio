@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import { CtaLink } from "@/components/cta-link";
 import { SiteLink } from "@/components/site-link";
+import { TechKeys } from "@/components/tech-keys";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { intro, introLinks, profile } from "@/constants";
@@ -51,7 +52,7 @@ export function Intro() {
         </div>
       </header>
 
-      <main className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center md:px-8 md:py-16">
+      <main className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center md:px-8 md:py-8">
         <div className="rise-group flex max-w-3xl flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-2">
             <Avatar className="size-26.5 md:size-30.5" />
@@ -65,9 +66,11 @@ export function Intro() {
               {intro.headline.lead}{" "}
               <span className="text-primary">{intro.headline.emphasis}</span>.
             </h1>
-            <p className="type-body-lg max-w-xl text-pretty text-muted-foreground">
-              {intro.text}
-            </p>
+            <div className="type-body-lg flex max-w-prose flex-col gap-3 text-balance text-muted-foreground">
+              {intro.text.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
@@ -83,19 +86,7 @@ export function Intro() {
       </main>
 
       <footer className="mx-auto w-full max-w-5xl border-t border-border/60 px-4 py-8 md:px-8">
-        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
-          {intro.tags.map((tag) => (
-            <li
-              key={tag.label}
-              className={cn(
-                "type-label",
-                tag.highlight ? "text-highlight" : "text-muted-foreground",
-              )}
-            >
-              #{tag.label}
-            </li>
-          ))}
-        </ul>
+        <TechKeys names={intro.stack} />
       </footer>
     </>
   );

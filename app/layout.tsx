@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Mona_Sans, Proza_Libre, Spline_Sans_Mono } from "next/font/google";
 
-import { profile } from "@/constants";
+import { intro, profile } from "@/constants";
 import "./globals.css";
 
 const monaSans = Mona_Sans({
@@ -22,7 +22,7 @@ const splineSansMono = Spline_Sans_Mono({
 
 export const metadata: Metadata = {
   title: `${profile.name} | ${profile.role}`,
-  description: profile.about,
+  description: `${profile.name}, ${profile.role}. ${intro.text[0]}`,
 };
 
 // Runs before the first paint so a dark visitor never sees a light flash.
