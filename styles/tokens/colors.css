@@ -1,0 +1,82 @@
+/* Retro anime theme colors. Tailwind names are mapped in app/globals.css. */
+:root {
+  color-scheme: light;
+  --background: #faf7f0;
+  --foreground: #1a1c1e;
+  --card: #fffdf9;
+  --card-foreground: #1a1c1e;
+  --popover: #fffdf9;
+  --popover-foreground: #1a1c1e;
+  --primary: #123353;
+  --primary-foreground: #ffffff;
+  --secondary: #ece6da;
+  --secondary-foreground: #1a1c1e;
+  --muted: #f3efe6;
+  --muted-foreground: #43474e;
+  --accent: #ffdad3;
+  --accent-foreground: #650b00;
+  --destructive: #ba1a1a;
+  --border: #c9c2b4;
+  --input: #c9c2b4;
+  --ring: #123353;
+  --highlight: #af3019;
+  --ink: #1a1c1e;
+  --ink-shadow: #1a1c1e;
+  --inset: #f3efe6;
+
+  /* shadcn defaults, not part of the retro anime palette */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #121316;
+  --foreground: #e3e2e5;
+  --card: #1a1c1e;
+  --card-foreground: #e3e2e5;
+  --popover: #1a1c1e;
+  --popover-foreground: #e3e2e5;
+  --primary: #abc9f0;
+  --primary-foreground: #103252;
+  --secondary: #292a2c;
+  --secondary-foreground: #e3e2e5;
+  --muted: #1e2022;
+  --muted-foreground: #c3c6ce;
+  --accent: #901904;
+  --accent-foreground: #ffdad3;
+  --destructive: #ffb4ab;
+  --border: #43474e;
+  --input: #43474e;
+  --ring: #abc9f0;
+  --highlight: #ffb4a5;
+  --ink: #8d9198;
+  --ink-shadow: #000000;
+  --inset: #0d0e11;
+
+  /* shadcn defaults, not part of the retro anime palette */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}

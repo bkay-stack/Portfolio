@@ -1,0 +1,79 @@
+/* Retro anime type scale. Font families are mapped in app/globals.css. */
+@utility type-display {
+  font-family: var(--font-mona-sans), sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 2.375rem;
+  letter-spacing: -0.75px;
+
+  @media (width >= 48rem) {
+    font-size: 3.5rem;
+    line-height: 3.875rem;
+    letter-spacing: -1.5px;
+  }
+}
+
+@utility type-title {
+  font-family: var(--font-mona-sans), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+@utility type-body-lg {
+  font-family: var(--font-proza-libre), sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+@utility type-label-lg {
+  font-family: var(--font-spline-sans-mono), monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  letter-spacing: 0.6px;
+}
+
+@utility type-label {
+  font-family: var(--font-spline-sans-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.8px;
+}
+
+@utility type-headline {
+  font-family: var(--font-mona-sans), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 2rem;
+  letter-spacing: -0.5px;
+
+  @media (width >= 48rem) {
+    font-size: 2.25rem;
+    line-height: 2.625rem;
+    letter-spacing: -0.75px;
+  }
+}
+
+@utility type-headline-md {
+  font-family: var(--font-mona-sans), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.875rem;
+  letter-spacing: -0.25px;
+}
+
+@utility type-title-lg {
+  font-family: var(--font-mona-sans), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: -0.15px;
+}
+
+@utility type-body {
+  font-family: var(--font-proza-libre), sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
