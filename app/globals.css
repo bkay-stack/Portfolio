@@ -90,6 +90,8 @@
   }
   html {
     @apply font-sans;
+    /* Keeps sections, and the top of each new page, clear of the navbar. */
+    @apply scroll-pt-24 md:scroll-pt-16;
   }
   /* Tailwind v4 leaves buttons on the default arrow. */
   a[href],

@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
 
 export function ExperienceTimeline() {
   return (
-    <Section id="experience">
+    // Tall enough to scroll up under the navbar, like the sections before it.
+    <Section id="experience" className="md:min-h-[calc(100svh-11.25rem)]">
       <SectionHeading
         eyebrow="Experience"
         title="The commits so far"

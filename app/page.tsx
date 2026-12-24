@@ -1,5 +1,10 @@
 import { Intro } from "@/components/intro";
+import { PageTransition } from "@/components/page-transition";
 
 export default function IntroPage() {
-  return <Intro />;
+  return (
+    <PageTransition>
+      <Intro />
+    </PageTransition>
+  );
 }

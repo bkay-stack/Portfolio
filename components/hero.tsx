@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 
+import { Avatar } from "@/components/avatar";
 import { CtaLink } from "@/components/cta-link";
 import { profile } from "@/constants";
 
@@ -11,16 +11,7 @@ export function Hero() {
       className="rise-group mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-4 py-16 text-center md:px-8 md:py-24"
     >
       <div className="flex flex-col items-center gap-6">
-        <div className="press-ink tilt-ink rounded-[1rem] border border-ink bg-card p-1 [--ink-depth:3px]">
-          <Image
-            src="/images/kevin-avatar.png"
-            alt={`Illustrated portrait of ${profile.name}`}
-            width={128}
-            height={128}
-            loading="eager"
-            className="size-28 rounded-[0.75rem] object-cover md:size-32"
-          />
-        </div>
+        <Avatar className="size-30.5 rounded-[1rem] md:size-34.5" />
         <p className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 leading-6 shadow-[2px_2px_0_var(--ink-shadow)]">
           <span className="wave-once type-label rounded-full bg-accent px-2 py-0.5 text-accent-foreground">
             Hey!

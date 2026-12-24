@@ -1,8 +1,9 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 
+import { Avatar } from "@/components/avatar";
 import { CtaLink } from "@/components/cta-link";
+import { SiteLink } from "@/components/site-link";
+import { TechKeys } from "@/components/tech-keys";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { intro, introLinks, profile } from "@/constants";
@@ -12,7 +13,7 @@ export function Intro() {
   return (
     <>
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-8 md:py-6">
-        <Link
+        <SiteLink
           href="/portfolio"
           className="logo-ink type-title inline-flex items-center gap-2 rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
         >
@@ -23,23 +24,23 @@ export function Intro() {
             {profile.name.charAt(0)}
           </span>
           {profile.name}
-        </Link>
+        </SiteLink>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
           {introLinks.map((link) => (
-            <Link
+            <SiteLink
               key={link.href}
               href={link.href}
               className="type-label rounded-sm text-muted-foreground outline-offset-4 transition-colors duration-120 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {link.label}
-            </Link>
+            </SiteLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <ThemeToggle className="rounded-sm" />
-          <Link
+          <SiteLink
             href="/contact"
             className={cn(
               buttonVariants({ variant: "outline" }),
@@ -47,23 +48,14 @@ export function Intro() {
             )}
           >
             Contact me
-          </Link>
+          </SiteLink>
         </div>
       </header>
 
-      <main className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center md:px-8 md:py-16">
+      <main className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center md:px-8 md:py-8">
         <div className="rise-group flex max-w-3xl flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-2">
-            <div className="press-ink tilt-ink border border-ink bg-card p-1 [--ink-depth:3px]">
-              <Image
-                src="/images/kevin-avatar.png"
-                alt={`Illustrated portrait of ${profile.name}`}
-                width={112}
-                height={112}
-                loading="eager"
-                className="size-24 rounded-sm object-cover md:size-28"
-              />
-            </div>
+            <Avatar className="size-26.5 md:size-30.5" />
             <p className="type-label text-muted-foreground">
               {profile.name} · {profile.city}
             </p>
@@ -74,9 +66,11 @@ export function Intro() {
               {intro.headline.lead}{" "}
               <span className="text-primary">{intro.headline.emphasis}</span>.
             </h1>
-            <p className="type-body-lg max-w-xl text-pretty text-muted-foreground">
-              {intro.text}
-            </p>
+            <div className="type-body-lg flex max-w-prose flex-col gap-3 text-balance text-muted-foreground">
+              {intro.text.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
@@ -92,19 +86,7 @@ export function Intro() {
       </main>
 
       <footer className="mx-auto w-full max-w-5xl border-t border-border/60 px-4 py-8 md:px-8">
-        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
-          {intro.tags.map((tag) => (
-            <li
-              key={tag.label}
-              className={cn(
-                "type-label",
-                tag.highlight ? "text-highlight" : "text-muted-foreground",
-              )}
-            >
-              #{tag.label}
-            </li>
-          ))}
-        </ul>
+        <TechKeys names={intro.stack} />
       </footer>
     </>
   );

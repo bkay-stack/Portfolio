@@ -1,4 +1,6 @@
 import type {
+  About,
+  Contact,
   Experience,
   Intro,
   NavLink,
@@ -16,49 +18,68 @@ export const profile: Profile = {
   location: "Benin City, Nigeria",
   city: "Benin City",
   headline: {
-    lead: "Frontend engineer building",
-    emphasis: "products end to end",
+    lead: "Building Thoughtful Products,",
+    emphasis: "One Line at a Time",
   },
   // TODO: confirm you are available for work, then add available: true.
-  // TODO: add email: "you@example.com". The contact page then leads with it.
-  codingSince: 2021,
+  email: "kelvinimarhiagbe3@gmail.com",
   about:
-    "I'm Kevin, a frontend engineer in Benin City. I've been coding consistently since 2021, mainly with TypeScript, React and Next.js. I'm now growing into full-stack by building products end to end with Supabase.",
+    "I'm Kevin, a frontend engineer turning ideas into products with React, Next.js and TypeScript. Exploring full-stack engineering, one product at a time.",
 };
 
 // The page visitors see first, before the portfolio.
 export const intro: Intro = {
   headline: {
-    lead: "From Frontend To Full-Stack, I Build Products",
-    emphasis: "End To End",
+    lead: "From Interface To Database, I Build",
+    emphasis: "Products That Last",
   },
-  text: "I'm Kevin, a frontend engineer in Benin City. Coding since 2021 with TypeScript, React and Next.js — now growing into full-stack with Supabase.",
-  tags: [
-    { label: "TypeScript" },
-    { label: "React" },
-    { label: "Next.js" },
-    { label: "Supabase", highlight: true },
-    { label: "Full-Stack" },
+  // The first paragraph is also in the description search engines show.
+  text: [
+    "I design clean interfaces, write secure code and solve problems at the root. Always curious, always building something better.",
   ],
+  // A new name also needs a logo in components/tech-keys.tsx.
+  stack: ["TypeScript", "React", "Next.js", "Tailwind", "PostgreSQL", "Vercel"],
+};
+
+export const about: About = {
+  headline: { lead: "Bring me the", emphasis: "messy problem" },
+  // The first paragraph stands out.
+  text: [
+    "I’m a frontend engineer with a systems mindset. I care about how an application looks and feels, but also how its parts fit together, how data flows and how well it holds up as it grows.",
+    "I build with React, Next.js and TypeScript. I’m drawn to clean, intuitive design, thoughtful architecture, performance and application security. I use AI to explore solutions, challenge assumptions and accelerate development, while staying hands-on with the engineering decisions.",
+    "I’m naturally curious. I like getting to the root of a problem, understanding the trade-offs and building solutions that are easy to maintain. That often takes me beyond the frontend into APIs, databases, authentication and deployment.",
+  ],
+  now: {
+    title: "Frontpage",
+    text: "An RSS reader that brings favourite sites into one personalised experience. It’s a space for me to think through the entire product, from the interface to the systems behind it.",
+    href: "https://rss-readers.netlify.app",
+  },
+};
+
+export const contact: Contact = {
+  headline: { lead: "Have something to build?", emphasis: "Let’s talk." },
+  text: "Send me an email, or message me on WhatsApp.",
 };
 
 export const introLinks: NavLink[] = [
-  { label: "About", href: "/portfolio#top" },
+  { label: "About", href: "/about" },
   { label: "Portfolio", href: "/portfolio#work" },
   { label: "Skills", href: "/portfolio#stack" },
   { label: "Experience", href: "/portfolio#experience" },
 ];
 
 export const navLinks: NavLink[] = [
+  { label: "About", href: "/about" },
   { label: "Work", href: "/portfolio#work" },
   { label: "Stack", href: "/portfolio#stack" },
   { label: "Experience", href: "/portfolio#experience" },
   { label: "Contact", href: "/contact" },
 ];
 
-// TODO: add LinkedIn, WhatsApp, Instagram and Telegram, such as
+// TODO: add LinkedIn and Telegram, such as
 // { label: "LinkedIn", href: "https://www.linkedin.com/in/your-name" }.
 export const socialLinks: SocialLink[] = [
+  { label: "WhatsApp", href: "https://wa.me/2349129953824" },
   { label: "GitHub", href: "https://github.com/bkay-stack" },
 ];
 
@@ -128,16 +149,23 @@ export const experiences: Experience[] = [
   {
     label: "Now",
     title: "Building Frontpage",
-    text: "An RSS reader with Next.js and Supabase, and my way into full-stack.",
+    text: "An RSS reader with Next.js, and my way into full-stack.",
     current: true,
   },
 ];
 
+// Keep it short: three or four keys a group, one word each where possible.
 export const skillGroups: SkillGroup[] = [
-  { title: "Mainly", skills: ["TypeScript", "React", "Next.js"] },
   {
-    title: "Growing into",
-    skills: ["Supabase", "Full-stack"],
-    learning: true,
+    title: "Frontend",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind"],
+    core: true,
   },
+  { title: "Backend", skills: ["PostgreSQL", "REST", "Auth"] },
+  { title: "QA", skills: ["Jest", "Vitest", "Playwright"] },
+  {
+    title: "Delivery",
+    skills: ["GitHub Actions", "Docker", "Railway", "Vercel"],
+  },
+  { title: "Performance", skills: ["Caching", "Rendering", "Lazy loading"] },
 ];
