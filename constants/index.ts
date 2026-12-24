@@ -88,7 +88,7 @@ export const projects: Project[] = [
   {
     title: "Frontpage",
     description: "An RSS reader: one place to follow your favourite sites.",
-    stack: ["Next.js", "Supabase"],
+    stack: ["Next.js"],
     highlights: ["Login", "Database security", "Search", "Caching"],
     liveUrl: "https://rss-readers.netlify.app",
     featured: true,
@@ -129,11 +129,6 @@ export const experiences: Experience[] = [
     label: "2021",
     title: "First commit",
     text: "Started coding, and kept at it.",
-  },
-  {
-    label: "Practice",
-    title: "Frontend Mentor builds",
-    text: "Todo App, Shopping Cart, URL Shortener, Social Media Dashboard and Newsletter Form.",
   },
   {
     // TODO: add period (the dates) and text (what you did).

@@ -60,9 +60,7 @@ export function Intro() {
         <div className="flex max-w-3xl flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-2">
             <Avatar className="size-26.5 md:size-30.5" />
-            <p className="type-label text-muted-foreground">
-              {profile.name} · {profile.city}
-            </p>
+            <p className="type-label text-muted-foreground">{profile.name}</p>
           </div>
 
           <div className="flex flex-col items-center gap-4">
