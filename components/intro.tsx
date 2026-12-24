@@ -2,6 +2,9 @@ import { ArrowRight } from "lucide-react";
 
 import { Avatar } from "@/components/avatar";
 import { CtaLink } from "@/components/cta-link";
+import { Headline } from "@/components/headline";
+import { OpenToWork } from "@/components/open-to-work";
+import { Paragraph } from "@/components/paragraph";
 import { SiteLink } from "@/components/site-link";
 import { TechKeys } from "@/components/tech-keys";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -39,12 +42,13 @@ export function Intro() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <OpenToWork className="rounded-sm" />
           <ThemeToggle className="rounded-sm" />
           <SiteLink
             href="/contact"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "press-ink rounded-sm border-ink bg-card px-4 font-mono text-xs tracking-[0.8px] [--ink-depth:0px] hover:bg-secondary dark:border-ink dark:bg-card dark:hover:bg-secondary",
+              "press-ink hidden rounded-sm border-ink bg-card px-4 font-mono text-xs tracking-[0.8px] [--ink-depth:0px] hover:bg-secondary dark:border-ink dark:bg-card dark:hover:bg-secondary lg:inline-flex",
             )}
           >
             Contact me
@@ -53,7 +57,7 @@ export function Intro() {
       </header>
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center md:px-8 md:py-8">
-        <div className="rise-group flex max-w-3xl flex-col items-center gap-6">
+        <div className="flex max-w-3xl flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-2">
             <Avatar className="size-26.5 md:size-30.5" />
             <p className="type-label text-muted-foreground">
@@ -63,12 +67,11 @@ export function Intro() {
 
           <div className="flex flex-col items-center gap-4">
             <h1 className="type-display text-balance">
-              {intro.headline.lead}{" "}
-              <span className="text-primary">{intro.headline.emphasis}</span>.
+              <Headline {...intro.headline} />
             </h1>
             <div className="type-body-lg flex max-w-prose flex-col gap-3 text-balance text-muted-foreground">
               {intro.text.map((text) => (
-                <p key={text}>{text}</p>
+                <Paragraph key={text} text={text} />
               ))}
             </div>
           </div>

@@ -2,6 +2,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Avatar } from "@/components/avatar";
 import { CtaLink } from "@/components/cta-link";
+import { Headline } from "@/components/headline";
+import { Paragraph } from "@/components/paragraph";
 import { about } from "@/constants";
 
 export function About() {
@@ -10,26 +12,28 @@ export function About() {
   return (
     <section
       aria-labelledby="about-title"
-      className="rise-group mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 py-12 md:px-8 md:py-16"
+      className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-4 py-12 md:px-8 md:py-16"
     >
       <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10">
         <Avatar className="size-26.5 shrink-0 rounded-[1rem] md:size-34.5" />
         <div className="flex flex-col items-start gap-4">
           <p className="type-label text-primary uppercase">About me</p>
           <h1 id="about-title" className="type-display text-balance">
-            {about.headline.lead}{" "}
-            <span className="text-primary">{about.headline.emphasis}</span>.
+            <Headline {...about.headline} />
           </h1>
         </div>
       </div>
 
       <div className="grid items-start gap-10 md:grid-cols-3">
         <div className="flex flex-col items-start gap-5 text-pretty md:col-span-2">
-          <p className="type-title-lg">{opening}</p>
-          {story.map((text) => (
-            <p key={text} className="type-body-lg text-muted-foreground">
-              {text}
-            </p>
+          <Paragraph text={opening} className="type-title-lg" />
+          {story.map((text, index) => (
+            <Paragraph
+              key={text}
+              text={text}
+              delay={350 + index * 100}
+              className="type-body-lg text-muted-foreground"
+            />
           ))}
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <CtaLink href="/contact">
@@ -52,7 +56,11 @@ export function About() {
           <h2 id="about-now" className="type-headline">
             {about.now.title}
           </h2>
-          <p className="text-pretty text-muted-foreground">{about.now.text}</p>
+          <Paragraph
+            text={about.now.text}
+            delay={350}
+            className="text-pretty text-muted-foreground"
+          />
           <CtaLink href={about.now.href} variant="outline" className="mt-2 px-4">
             Visit {about.now.title}
             <ArrowUpRight aria-hidden="true" />

@@ -32,6 +32,8 @@ export function SiteLink({ href, onNavigate, ...props }: SiteLinkProps) {
         // A scroll still gliding here would carry on into the next page.
         if (changesPage) {
           window.scrollTo({ top: window.scrollY, behavior: "instant" });
+          // The next page slides in, so it skips the entrance of a first load.
+          delete document.documentElement.dataset.arriving;
         }
         scrollToSection();
       }}

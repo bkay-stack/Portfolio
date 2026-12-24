@@ -1,23 +1,25 @@
 import { Mail } from "lucide-react";
 
 import { CtaLink } from "@/components/cta-link";
+import { Headline } from "@/components/headline";
+import { Paragraph } from "@/components/paragraph";
 import { contact, profile, socialLinks } from "@/constants";
 
 export function Contact() {
   return (
     <section
       aria-labelledby="contact-title"
-      className="rise-group mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-16 px-4 pt-16 pb-8 md:px-8 md:pt-24"
+      className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between gap-16 px-4 pt-16 pb-8 md:px-8 md:pt-24"
     >
       <div className="flex flex-col items-start gap-4">
         <p className="type-label text-primary uppercase">Contact</p>
         <h1 id="contact-title" className="type-display max-w-3xl text-balance">
-          {contact.headline.lead}{" "}
-          <span className="text-primary">{contact.headline.emphasis}</span>
+          <Headline {...contact.headline} end="" />
         </h1>
-        <p className="type-body-lg max-w-xl text-pretty text-muted-foreground">
-          {contact.text}
-        </p>
+        <Paragraph
+          text={contact.text}
+          className="type-body-lg max-w-xl text-pretty text-muted-foreground"
+        />
         <div className="mt-4 flex flex-wrap items-center gap-4">
           {profile.email && (
             <CtaLink href={`mailto:${profile.email}`}>

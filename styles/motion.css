@@ -5,6 +5,7 @@
  */
 :root {
   --ease-ink: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-soft: cubic-bezier(0.215, 0.61, 0.355, 1);
   /* Short and long pages line up, so nothing jumps sideways between them. */
   scrollbar-gutter: stable;
 }
@@ -24,6 +25,25 @@
     background-color 120ms ease,
     border-color 120ms ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Lets each word move by itself. */
+.rise-word {
+  display: inline-block;
+}
+
+/* The green dot of "Open to work", with a steady glow. */
+.status-dot {
+  position: relative;
+  box-shadow: 0 0 6px currentcolor;
+}
+.status-dot::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentcolor;
+  content: "";
+  opacity: 0;
 }
 
 /* Icons that lean the way they point, and small drawn details. */
@@ -120,15 +140,26 @@
     }
   }
 
-  /* The first screen settles in, one piece after another. */
-  [data-arriving] .rise-group > * {
-    animation: rise-in 500ms var(--ease-ink) backwards;
+  /*
+   * On a load or reload, the headline rises in word by word and the text
+   * follows. The portrait, cards and buttons hold still, so a reload never
+   * empties the page. Paragraphs further down rise when scrolled to.
+   */
+  [data-arriving] .rise-word,
+  [data-rise="go"] .rise-word {
+    animation: rise-in 800ms var(--ease-soft) backwards;
+    animation-delay: calc(
+      var(--rise-start, 0ms) + var(--word) * var(--rise-step, 50ms)
+    );
   }
-  .rise-group > :nth-child(2) {
-    animation-delay: 70ms;
+  .rise-paragraph[data-rise="go"] {
+    --rise-start: 80ms !important;
   }
-  .rise-group > :nth-child(3) {
-    animation-delay: 140ms;
+  @media screen {
+    .rise-paragraph[data-rise="waiting"] .rise-word {
+      animation: none;
+      opacity: 0;
+    }
   }
 
   /* The highlight glides between the navbar links. */
@@ -153,9 +184,14 @@
       scale 200ms var(--ease-ink);
   }
 
+  /* The "Open to work" dot keeps breathing out a soft ring. */
+  .status-dot::after {
+    animation: status-ring 2400ms var(--ease-soft) infinite;
+  }
+
   /* A small wave from the "Hey!" tag once the hero has settled. */
   .wave-once {
-    animation: wave 700ms ease-in-out 600ms;
+    animation: wave 700ms ease-in-out 900ms;
   }
 
   /*
@@ -275,6 +311,18 @@
   36%,
   100% {
     transform: none;
+  }
+}
+
+@keyframes status-ring {
+  from {
+    opacity: 0.6;
+    transform: none;
+  }
+  75%,
+  to {
+    opacity: 0;
+    transform: scale(3);
   }
 }
 

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { CtaLink } from "@/components/cta-link";
+import { Paragraph } from "@/components/paragraph";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
@@ -21,11 +22,14 @@ export function FeaturedProject() {
             title={project.title}
             tone="highlight"
           />
-          <p className="type-body max-w-xl text-muted-foreground">
-            {project.description}
-            {project.stack.length > 0 &&
-              ` Built with ${project.stack.join(" and ")}.`}
-          </p>
+          <Paragraph
+            text={
+              project.stack.length > 0
+                ? `${project.description} Built with ${project.stack.join(" and ")}.`
+                : project.description
+            }
+            className="type-body max-w-xl text-muted-foreground"
+          />
         </div>
         {project.liveUrl && (
           <CtaLink href={project.liveUrl} className="self-start md:self-auto">
@@ -73,9 +77,10 @@ export function FeaturedProject() {
           {project.notes.map((note) => (
             <div key={note.title} className="flex flex-col gap-2 border bg-card p-6">
               <h3 className="type-title">{note.title}</h3>
-              <p className="type-body text-pretty text-muted-foreground">
-                {note.text}
-              </p>
+              <Paragraph
+                text={note.text}
+                className="type-body text-pretty text-muted-foreground"
+              />
             </div>
           ))}
         </div>

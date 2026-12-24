@@ -21,7 +21,8 @@ export const profile: Profile = {
     lead: "Building Thoughtful Products,",
     emphasis: "One Line at a Time",
   },
-  // TODO: confirm you are available for work, then add available: true.
+  // Set to false to hide "Open to work" on every page.
+  available: true,
   email: "kelvinimarhiagbe3@gmail.com",
   about:
     "I'm Kevin, a frontend engineer turning ideas into products with React, Next.js and TypeScript. Exploring full-stack engineering, one product at a time.",

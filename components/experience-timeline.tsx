@@ -1,3 +1,4 @@
+import { Paragraph } from "@/components/paragraph";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { experiences } from "@/constants";
@@ -42,7 +43,10 @@ export function ExperienceTimeline() {
                 <p className="type-label text-muted-foreground">{item.period}</p>
               )}
               {item.text && (
-                <p className="type-body text-muted-foreground">{item.text}</p>
+                <Paragraph
+                  text={item.text}
+                  className="type-body text-muted-foreground"
+                />
               )}
             </div>
           </li>
