@@ -20,9 +20,20 @@ const splineSansMono = Spline_Sans_Mono({
   subsets: ["latin"],
 });
 
+// Vercel sets this to the live address, which link previews need in full.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
-  title: `${profile.name} | ${profile.role}`,
+  metadataBase: new URL(
+    productionHost ? `https://${productionHost}` : "http://localhost:3000",
+  ),
+  title: {
+    default: `${profile.name} | ${profile.role}`,
+    template: `%s | ${profile.name}`,
+  },
   description: `${profile.name}, ${profile.role}. ${intro.text[0]}`,
+  openGraph: { type: "website", siteName: profile.name, locale: "en" },
+  twitter: { card: "summary_large_image" },
 };
 
 // Runs before the first paint so a dark visitor never sees a light flash.
