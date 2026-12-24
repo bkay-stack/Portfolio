@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kevin's portfolio
 
-## Getting Started
+The personal site of Kevin, a frontend engineer in Benin City, Nigeria. It has a retro anime look: warm paper, ink outlines, hard shadows and keyboard-style skill keys.
 
-First, run the development server:
+![Link preview: Kevin, Frontend Engineer. From Interface To Database, I Build Products That Last.](app/opengraph-image.png)
+
+## Pages
+
+| Route        | What it shows                                        |
+| ------------ | ---------------------------------------------------- |
+| `/`          | A short introduction and the main tools              |
+| `/portfolio` | Featured project, other projects, skills, experience |
+| `/about`     | How Kevin works, and the current project             |
+| `/contact`   | Ways to get in touch                                 |
+
+## Features
+
+- **Light and dark themes.** The site follows the visitor's system setting until they pick a theme, and then remembers it.
+- **Page transitions.** Pages slide in the direction of travel, and the portrait moves between the pages that show it. These use React's `ViewTransition`.
+- **Text motion.** Headlines and paragraphs rise in word by word. Visitors who ask for reduced motion see the text straight away.
+- **Responsive layout.** Checked from 320px phones up to laptop width.
+- **Static pages.** Every page is prerendered at build time.
+- **Link previews.** Each page has its own title and description, and they share one preview image.
+
+## Built with
+
+- [Next.js 16](https://nextjs.org) (App Router) and [React 19](https://react.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [shadcn](https://ui.shadcn.com) and [Base UI](https://base-ui.com) for the base components
+- [Lucide](https://lucide.dev) icons
+
+## Run it locally
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/bkay-stack/Portfolio.git
+cd Portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command         | What it does                  |
+| --------------- | ----------------------------- |
+| `npm run dev`   | Starts the development server |
+| `npm run build` | Makes a production build      |
+| `npm run start` | Serves the production build   |
+| `npm run lint`  | Checks the code with ESLint   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```text
+app/          Pages, layouts, icons and the link preview image
+components/   The sections and shared pieces of each page
+constants/    The site's words, links, projects and skills
+hooks/        Tracks which section is being read
+styles/       Motion, and the color, type and radius tokens
+types/        The shape of the content in constants/
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Change the content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Most of the text lives in [`constants/index.ts`](constants/index.ts), so an update rarely means touching a component. Search that file for `TODO` to find details that still need filling in.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The words in `app/opengraph-image.png` are part of the picture. If the headline on the first page changes, replace that image and update `app/opengraph-image.alt.txt`.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site is a standard Next.js app, ready for [Vercel](https://vercel.com). There are no environment variables to set. Link previews use the production address that Vercel provides.

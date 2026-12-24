@@ -6,7 +6,7 @@ import { PageTransition } from "@/components/page-transition";
 import { profile } from "@/constants";
 
 export const metadata: Metadata = {
-  title: `About | ${profile.name}`,
+  title: "About",
   description: `${profile.name} is a frontend engineer in ${profile.city} with a systems mindset, building with React, Next.js and TypeScript.`,
 };
 

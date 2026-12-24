@@ -5,7 +5,7 @@ import { PageTransition } from "@/components/page-transition";
 import { profile } from "@/constants";
 
 export const metadata: Metadata = {
-  title: `Contact | ${profile.name}`,
+  title: "Contact",
   description: `Get in touch with ${profile.name}, a frontend engineer in ${profile.city}.`,
 };
 
