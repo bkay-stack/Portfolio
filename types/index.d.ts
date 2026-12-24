@@ -8,13 +8,16 @@ export type SocialLink = {
   href: string;
 };
 
+/** The emphasis comes last and is set in the main color. */
+export type Headline = { lead: string; emphasis: string };
+
 export type Profile = {
   name: string;
   role: string;
   location: string;
   city: string;
-  headline: { lead: string; emphasis: string };
-  /** Leave out until confirmed. The navbar then adds "Available". */
+  headline: Headline;
+  /** Shows "Open to work" in the navbar. */
   available?: boolean;
   /** Leave out until confirmed. The contact page shows it as the main button. */
   email?: string;
@@ -30,20 +33,20 @@ export type TechName =
   | "Vercel";
 
 export type Intro = {
-  headline: { lead: string; emphasis: string };
+  headline: Headline;
   text: string[];
   stack: TechName[];
 };
 
 export type About = {
-  headline: { lead: string; emphasis: string };
+  headline: Headline;
   text: string[];
   /** What you are building at the moment. */
   now: { title: string; text: string; href: string };
 };
 
 export type Contact = {
-  headline: { lead: string; emphasis: string };
+  headline: Headline;
   text: string;
 };
 

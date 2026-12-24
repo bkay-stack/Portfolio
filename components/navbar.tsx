@@ -1,4 +1,5 @@
 import { NavLinks } from "@/components/nav-links";
+import { OpenToWork } from "@/components/open-to-work";
 import { SiteLink } from "@/components/site-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
@@ -7,7 +8,7 @@ import { profile } from "@/constants";
 export function Navbar() {
   return (
     <header className="site-header sticky top-0 z-30 border-b bg-background">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3 md:px-8 md:py-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-3 px-4 py-3 md:gap-x-4 md:px-8 md:py-4">
         <SiteLink
           href="/"
           aria-label={`${profile.name}, back to the landing page`}
@@ -24,14 +25,11 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Badge
             variant="outline"
-            className="type-label hidden h-auto gap-2 bg-card px-4 py-1 uppercase md:inline-flex"
+            className="type-label hidden h-auto bg-card px-4 py-1 uppercase lg:inline-flex"
           >
-            {profile.available && (
-              <span aria-hidden="true" className="size-2.5 rounded-full border border-ink bg-highlight" />
-            )}
             {profile.city}
-            {profile.available && " · Available"}
           </Badge>
+          <OpenToWork />
           <ThemeToggle />
         </div>
       </div>

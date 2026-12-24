@@ -2,13 +2,15 @@ import { ArrowRight } from "lucide-react";
 
 import { Avatar } from "@/components/avatar";
 import { CtaLink } from "@/components/cta-link";
+import { Headline } from "@/components/headline";
+import { Paragraph } from "@/components/paragraph";
 import { profile } from "@/constants";
 
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="rise-group mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-4 py-16 text-center md:px-8 md:py-24"
+      className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-4 py-16 text-center md:px-8 md:py-24"
     >
       <div className="flex flex-col items-center gap-6">
         <Avatar className="size-30.5 rounded-[1rem] md:size-34.5" />
@@ -24,12 +26,12 @@ export function Hero() {
 
       <div className="flex max-w-3xl flex-col items-center gap-4">
         <h1 id="hero-title" className="type-display text-balance">
-          {profile.headline.lead}{" "}
-          <span className="text-primary">{profile.headline.emphasis}</span>.
+          <Headline {...profile.headline} />
         </h1>
-        <p className="type-body-lg max-w-prose text-pretty text-muted-foreground">
-          {profile.about}
-        </p>
+        <Paragraph
+          text={profile.about}
+          className="type-body-lg max-w-prose text-pretty text-muted-foreground"
+        />
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-4">

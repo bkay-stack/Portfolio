@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()`;
 
 // Marks the first load, so the entrance plays once and page changes only slide.
-const arrivalScript = `(function(d){d.dataset.arriving="";setTimeout(function(){delete d.dataset.arriving},1200)})(document.documentElement)`;
+const arrivalScript = `(function(d){d.dataset.arriving="";setTimeout(function(){delete d.dataset.arriving},2000)})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

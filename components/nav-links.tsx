@@ -13,7 +13,7 @@ const sectionIds = navLinks.flatMap((link) => link.href.split("#")[1] ?? []);
 const rowClass = "flex items-center justify-between p-1 md:gap-1";
 // The smaller text keeps all the links on one line on very narrow phones.
 const linkClass =
-  "type-label rounded-full px-1.5 py-2 uppercase max-[359px]:text-[0.625rem] md:px-4 md:py-1";
+  "type-label rounded-full px-1.5 py-2 uppercase max-[359px]:text-[0.625rem] md:px-2 md:py-1 lg:px-4";
 
 export function NavLinks() {
   const pathname = usePathname();

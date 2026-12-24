@@ -1,3 +1,4 @@
+import { Paragraph } from "@/components/paragraph";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteLink } from "@/components/site-link";
@@ -21,9 +22,10 @@ export function ProjectShelf() {
               {project.art && <ShelfArt title={project.title} art={project.art} />}
               <div className="flex flex-col gap-1">
                 <h3 className="type-headline-md">{project.title}</h3>
-                <p className="type-body text-muted-foreground">
-                  {project.description}
-                </p>
+                <Paragraph
+                  text={project.description}
+                  className="type-body text-muted-foreground"
+                />
               </div>
             </div>
             <div className="type-label flex flex-wrap items-center justify-between gap-2 border-t pt-4">
