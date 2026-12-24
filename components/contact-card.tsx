@@ -16,7 +16,7 @@ export function ContactCard() {
   return (
     <section
       aria-labelledby="contact-title"
-      className="mx-auto w-full max-w-6xl px-4 py-8 md:px-8 md:py-16"
+      className="rise-group mx-auto w-full max-w-6xl px-4 py-8 md:px-8 md:py-16"
     >
       <div className="flex min-h-[540px] flex-col overflow-hidden rounded-[1rem] border border-ink bg-card shadow-[3px_3px_0_var(--ink-shadow)]">
         <Badge
@@ -36,7 +36,7 @@ export function ContactCard() {
                 target: "_blank",
                 rel: "noopener noreferrer",
               })}
-              className="rounded-sm text-primary underline decoration-2 underline-offset-8 outline-offset-4 transition-colors duration-120 hover:text-highlight focus-visible:outline-2 focus-visible:outline-ring"
+              className="rounded-sm text-primary underline decoration-2 underline-offset-8 outline-offset-4 transition-colors duration-120 hover:text-highlight active:text-highlight focus-visible:outline-2 focus-visible:outline-ring"
             >
               {callout.label}
             </a>
@@ -58,7 +58,7 @@ export function ContactCard() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="type-body flex min-w-56 flex-1 items-center justify-between gap-4 bg-inset p-6 transition-colors duration-120 hover:bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
+              className="nudge-icon type-body flex min-w-56 flex-1 items-center justify-between gap-4 bg-inset p-6 transition-colors duration-120 hover:bg-secondary active:bg-secondary focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring"
             >
               {link.label}
               <ArrowUpRight aria-hidden="true" className="size-4 text-primary" />

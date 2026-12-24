@@ -16,7 +16,7 @@ export function ProjectShelf() {
         {shelf.map((project) => (
           <article
             key={project.title}
-            className="flex flex-col justify-between gap-4 border border-ink bg-card p-6"
+            className="press-ink relative flex flex-col justify-between gap-4 border border-ink bg-card p-6 [--ink-depth:0px]"
           >
             <div className="flex flex-col gap-4">
               {project.art && <ShelfArt title={project.title} art={project.art} />}
@@ -36,7 +36,8 @@ export function ProjectShelf() {
               <Link
                 href="/contact"
                 aria-label={`Ask about ${project.title}`}
-                className="ml-auto rounded-sm py-1 text-primary underline-offset-4 outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                /* The link covers the whole card, so the card is the button. */
+                className="ml-auto rounded-sm py-1 text-primary underline-offset-4 outline-offset-2 after:absolute after:inset-0 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
               >
                 Ask about build
               </Link>
@@ -73,7 +74,7 @@ function ShelfArt({
         </span>
       </div>
       {art === "booking" ? (
-        <div className="my-auto grid grid-cols-5 gap-1">
+        <div className="wiggle-art my-auto grid grid-cols-5 gap-1">
           <span className="h-6 border bg-secondary" />
           <span className="h-6 border border-ink bg-primary" />
           <span className="h-6 border bg-secondary" />
@@ -81,7 +82,7 @@ function ShelfArt({
           <span className="h-6 border bg-secondary" />
         </div>
       ) : (
-        <div className="my-auto flex items-center justify-between rounded-sm border border-dashed border-ink bg-card px-2 py-1.5 dark:bg-secondary">
+        <div className="wiggle-art my-auto flex items-center justify-between rounded-sm border border-dashed border-ink bg-card px-2 py-1.5 dark:bg-secondary">
           <span className="type-title">Admit one</span>
           <span className="type-label text-primary">#0042</span>
         </div>

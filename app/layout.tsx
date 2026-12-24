@@ -33,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${monaSans.variable} ${prozaLibre.variable} ${splineSansMono.variable} h-full antialiased`}
     >
       <head>

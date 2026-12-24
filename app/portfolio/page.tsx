@@ -10,7 +10,7 @@ export default function PortfolioPage() {
   return (
     <>
       <Navbar />
-      <main id="top" className="flex-1 scroll-mt-28">
+      <main id="top" className="bg-paper-lattice flex-1 scroll-mt-28">
         <Hero />
         <FeaturedProject />
         <ProjectShelf />

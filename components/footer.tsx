@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { ArrowLeft, Mail } from "lucide-react";
 
 import { CtaLink } from "@/components/cta-link";
 import { profile, socialLinks } from "@/constants";
@@ -28,6 +28,14 @@ export function Footer() {
               {link.label}
             </CtaLink>
           ))}
+          <CtaLink
+            href="/"
+            variant="outline"
+            className="rounded-full px-4 text-xs font-medium"
+          >
+            <ArrowLeft aria-hidden="true" />
+            Back to intro
+          </CtaLink>
         </div>
       </div>
     </footer>

@@ -1,6 +1,5 @@
 import type {
   Experience,
-  HeroFact,
   Intro,
   NavLink,
   Profile,
@@ -20,7 +19,7 @@ export const profile: Profile = {
     lead: "Frontend engineer building",
     emphasis: "products end to end",
   },
-  // TODO: confirm, then add availability: "Available worldwide".
+  // TODO: confirm you are available for work, then add available: true.
   // TODO: add email: "you@example.com". The contact page then leads with it.
   codingSince: 2021,
   about:
@@ -48,13 +47,6 @@ export const introLinks: NavLink[] = [
   { label: "Portfolio", href: "/portfolio#work" },
   { label: "Skills", href: "/portfolio#stack" },
   { label: "Experience", href: "/portfolio#experience" },
-];
-
-export const heroFacts: HeroFact[] = [
-  { label: "Engineer", value: profile.name },
-  { label: "Location", value: profile.city },
-  { label: "Core stack", value: "TS · React · Next.js" },
-  { label: "Growing into", value: "Supabase full-stack", highlight: true },
 ];
 
 export const navLinks: NavLink[] = [
