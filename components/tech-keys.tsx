@@ -58,7 +58,7 @@ export function TechKeys({ names }: { names: TechName[] }) {
       {names.map((name, index) => (
         <li
           key={name}
-          className="tech-key press-ink type-label-lg flex items-center gap-2 rounded-md border border-ink bg-card px-3 py-2 select-none [--ink-depth:3px] md:px-4 [&_svg]:size-5"
+          className="tech-key press-ink type-label-lg flex items-center gap-2 rounded-md border border-ink bg-card cursor-pointer px-3 py-2 select-none [--ink-depth:3px] md:px-4 [&_svg]:size-5"
           style={{ animationDelay: `${800 + index * 100}ms` }}
         >
           <span aria-hidden="true">{icons[name]}</span>
