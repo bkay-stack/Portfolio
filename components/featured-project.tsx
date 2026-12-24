@@ -53,7 +53,11 @@ export function FeaturedProject() {
         </div>
 
         {project.preview && (
-          <ProjectPreview title={project.title} preview={project.preview} />
+          <ProjectPreview
+            title={project.title}
+            preview={project.preview}
+            href={project.liveUrl}
+          />
         )}
 
         {project.highlights && (
@@ -89,18 +93,23 @@ export function FeaturedProject() {
   );
 }
 
-/** A drawn picture of the app, so screen readers get one label for it. */
+/**
+ * A drawn picture of the app, so screen readers get one label for it. Its
+ * buttons look real, so with a live site the whole picture opens it.
+ */
 function ProjectPreview({
   title,
   preview,
+  href,
 }: {
   title: string;
   preview: NonNullable<Project["preview"]>;
+  href?: string;
 }) {
   const action =
     "type-label rounded-sm bg-primary px-4 py-1 text-primary-foreground";
 
-  return (
+  const picture = (
     <div
       role="img"
       aria-label={`Sketch of the ${title} home page on desktop and phone`}
@@ -136,5 +145,17 @@ function ProjectPreview({
         </p>
       </div>
     </div>
+  );
+
+  if (!href) return picture;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+    >
+      {picture}
+    </a>
   );
 }

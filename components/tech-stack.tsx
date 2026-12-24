@@ -19,7 +19,7 @@ export function TechStack() {
                 <li
                   key={skill}
                   className={cn(
-                    "press-ink type-label-lg rounded-sm border border-ink px-3 py-2 select-none sm:px-4",
+                    "press-ink type-label-lg rounded-sm border border-ink cursor-pointer px-3 py-2 select-none sm:px-4",
                     group.core
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted",

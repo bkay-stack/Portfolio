@@ -40,7 +40,9 @@ export const metadata: Metadata = {
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()`;
 
 // Marks the first load, so the entrance plays once and page changes only slide.
-const arrivalScript = `(function(d){d.dataset.arriving="";setTimeout(function(){delete d.dataset.arriving},2000)})(document.documentElement)`;
+// The text waits until the page has been drawn, which gets the page on screen
+// sooner. Chrome can show its own dark background for as long as that takes.
+const arrivalScript = `(function(d,f){d.arriving="wait";f(function(){f(function(){if(d.arriving)d.arriving="go"})});setTimeout(function(){delete d.arriving},2000)})(document.documentElement.dataset,requestAnimationFrame)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

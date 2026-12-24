@@ -145,7 +145,7 @@
    * follows. The portrait, cards and buttons hold still, so a reload never
    * empties the page. Paragraphs further down rise when scrolled to.
    */
-  [data-arriving] .rise-word,
+  [data-arriving="go"] .rise-word,
   [data-rise="go"] .rise-word {
     animation: rise-in 800ms var(--ease-soft) backwards;
     animation-delay: calc(
@@ -156,6 +156,7 @@
     --rise-start: 80ms !important;
   }
   @media screen {
+    [data-arriving="wait"] .rise-word,
     .rise-paragraph[data-rise="waiting"] .rise-word {
       animation: none;
       opacity: 0;
