@@ -1,11 +1,10 @@
-import Link from "next/link";
 import type { ComponentProps } from "react";
 
+import { SiteLink } from "@/components/site-link";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type CtaLinkProps = ComponentProps<typeof Link> & {
-  href: string;
+type CtaLinkProps = ComponentProps<typeof SiteLink> & {
   variant?: "primary" | "outline";
 };
 
@@ -18,7 +17,7 @@ export function CtaLink({
   const isExternal = props.href.startsWith("http");
 
   return (
-    <Link
+    <SiteLink
       {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
       className={cn(
         buttonVariants({ variant: variant === "primary" ? "default" : "outline" }),

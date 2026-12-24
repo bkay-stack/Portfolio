@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-/** Returns the id of the section being read. `ids` must be a stable array. */
-export function useActiveSection(ids: string[]) {
+/**
+ * Returns the id of the section being read. `ids` must be a stable array.
+ * It measures again when `pathname` changes, since the sections do too.
+ */
+export function useActiveSection(ids: string[], pathname: string) {
   const [activeId, setActiveId] = useState(ids[0]);
 
   useEffect(() => {
@@ -39,7 +42,7 @@ export function useActiveSection(ids: string[]) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [ids]);
+  }, [ids, pathname]);
 
   return activeId;
 }

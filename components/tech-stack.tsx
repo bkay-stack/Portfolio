@@ -6,37 +6,23 @@ import { cn } from "@/lib/utils";
 export function TechStack() {
   return (
     <Section id="stack">
-      <SectionHeading eyebrow="Technical stack" title="Keys I reach for" />
-      <div className="grid gap-6 md:grid-cols-2">
+      <SectionHeading eyebrow="Skills and expertise" title="Keys I reach for" />
+      <div className="divide-y border border-ink bg-card">
         {skillGroups.map((group) => (
           <div
             key={group.title}
-            className={cn(
-              "flex flex-col gap-4 border bg-card p-6",
-              !group.learning && "border-ink",
-            )}
+            className="grid items-center gap-3 p-4 sm:px-6 md:grid-cols-6 md:gap-6"
           >
-            <h3
-              className={cn(
-                "type-label uppercase",
-                group.learning ? "text-highlight" : "text-muted-foreground",
-              )}
-            >
-              {group.title}
-            </h3>
-            <ul className="flex flex-wrap gap-2">
-              {group.skills.map((skill, index) => (
+            <h3 className="type-title-lg">{group.title}</h3>
+            <ul className="flex flex-wrap gap-2 md:col-span-5">
+              {group.skills.map((skill) => (
                 <li
                   key={skill}
                   className={cn(
-                    "press-ink type-label-lg rounded-sm border px-4 py-2 select-none",
-                    !group.learning &&
-                      "border-ink bg-muted",
-                    group.learning && "[--ink-depth:0px]",
-                    group.learning &&
-                      (index === 0
-                        ? "border-highlight bg-accent text-accent-foreground"
-                        : "bg-muted"),
+                    "press-ink type-label-lg rounded-sm border border-ink px-3 py-2 select-none sm:px-4",
+                    group.core
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted",
                   )}
                 >
                   {skill}

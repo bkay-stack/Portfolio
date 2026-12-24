@@ -1,15 +1,14 @@
-import Link from "next/link";
-
 import { NavLinks } from "@/components/nav-links";
+import { SiteLink } from "@/components/site-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { profile } from "@/constants";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-30 border-b bg-background">
+    <header className="site-header sticky top-0 z-30 border-b bg-background">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3 md:px-8 md:py-4">
-        <Link
+        <SiteLink
           href="/"
           aria-label={`${profile.name}, back to the landing page`}
           className="logo-ink type-label-lg inline-flex items-center gap-2 rounded-sm uppercase outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
@@ -18,7 +17,7 @@ export function Navbar() {
           <span>{profile.name}</span>
           <span className="font-medium text-muted-foreground">/</span>
           <span className="text-primary">FE</span>
-        </Link>
+        </SiteLink>
 
         <NavLinks />
 

@@ -1,4 +1,5 @@
 import type {
+  Contact,
   Experience,
   Intro,
   NavLink,
@@ -20,7 +21,7 @@ export const profile: Profile = {
     emphasis: "products end to end",
   },
   // TODO: confirm you are available for work, then add available: true.
-  // TODO: add email: "you@example.com". The contact page then leads with it.
+  email: "kelvinimarhiagbe3@gmail.com",
   codingSince: 2021,
   about:
     "I'm Kevin, a frontend engineer in Benin City. I've been coding consistently since 2021, mainly with TypeScript, React and Next.js. I'm now growing into full-stack by building products end to end with Supabase.",
@@ -42,6 +43,11 @@ export const intro: Intro = {
   ],
 };
 
+export const contact: Contact = {
+  headline: { lead: "Have something to build?", emphasis: "Let’s talk." },
+  text: "Send me an email, or message me on WhatsApp.",
+};
+
 export const introLinks: NavLink[] = [
   { label: "About", href: "/portfolio#top" },
   { label: "Portfolio", href: "/portfolio#work" },
@@ -56,9 +62,10 @@ export const navLinks: NavLink[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-// TODO: add LinkedIn, WhatsApp, Instagram and Telegram, such as
+// TODO: add LinkedIn and Telegram, such as
 // { label: "LinkedIn", href: "https://www.linkedin.com/in/your-name" }.
 export const socialLinks: SocialLink[] = [
+  { label: "WhatsApp", href: "https://wa.me/2349129953824" },
   { label: "GitHub", href: "https://github.com/bkay-stack" },
 ];
 
@@ -133,11 +140,18 @@ export const experiences: Experience[] = [
   },
 ];
 
+// Keep it short: three or four keys a group, one word each where possible.
 export const skillGroups: SkillGroup[] = [
-  { title: "Mainly", skills: ["TypeScript", "React", "Next.js"] },
   {
-    title: "Growing into",
-    skills: ["Supabase", "Full-stack"],
-    learning: true,
+    title: "Frontend",
+    skills: ["React", "Next.js", "TypeScript", "Tailwind"],
+    core: true,
   },
+  { title: "Backend", skills: ["PostgreSQL", "REST", "Auth"] },
+  { title: "QA", skills: ["Jest", "Vitest", "Playwright"] },
+  {
+    title: "Delivery",
+    skills: ["GitHub Actions", "Docker", "Railway", "Vercel"],
+  },
+  { title: "Performance", skills: ["Caching", "Rendering", "Lazy loading"] },
 ];

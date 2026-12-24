@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { ContactCard } from "@/components/contact-card";
-import { Navbar } from "@/components/navbar";
+import { Contact } from "@/components/contact";
+import { PageTransition } from "@/components/page-transition";
 import { profile } from "@/constants";
 
 export const metadata: Metadata = {
@@ -11,11 +11,10 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <Navbar />
-      <main className="flex flex-1 items-center">
-        <ContactCard />
+    <PageTransition>
+      <main className="flex flex-1 flex-col">
+        <Contact />
       </main>
-    </>
+    </PageTransition>
   );
 }

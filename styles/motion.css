@@ -5,6 +5,8 @@
  */
 :root {
   --ease-ink: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Short and long pages line up, so nothing jumps sideways between them. */
+  scrollbar-gutter: stable;
 }
 
 /*
@@ -114,7 +116,7 @@
   }
 
   /* The first screen settles in, one piece after another. */
-  .rise-group > * {
+  [data-arriving] .rise-group > * {
     animation: rise-in 500ms var(--ease-ink) backwards;
   }
   .rise-group > :nth-child(2) {
@@ -122,6 +124,13 @@
   }
   .rise-group > :nth-child(3) {
     animation-delay: 140ms;
+  }
+
+  /* One pill glides between the navbar links. */
+  .nav-pill {
+    transition:
+      translate 350ms var(--ease-ink),
+      width 350ms var(--ease-ink);
   }
 
   /* A small wave from the "Hey!" tag once the hero has settled. */
@@ -141,6 +150,84 @@
         animation-range: entry 0px entry 160px;
       }
     }
+  }
+}
+
+/*
+ * Page changes. The old page leaves quickly, the new one slides in after it,
+ * and the avatar travels between the landing page and the portfolio.
+ */
+::view-transition {
+  pointer-events: none;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(avatar) {
+  z-index: 1;
+}
+::view-transition-group(site-header) {
+  z-index: 2;
+}
+/* The live navbar stays on top, so its pill can keep gliding. */
+::view-transition-old(site-header) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* The landing page has no navbar, so there it fades in and out. */
+::view-transition-old(site-header):only-child {
+  animation: page-out 160ms ease both;
+  opacity: 1;
+}
+::view-transition-new(site-header):only-child {
+  animation: page-in 250ms ease both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(.morph) {
+    animation-duration: 400ms;
+    animation-timing-function: var(--ease-ink);
+  }
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    animation: page-out 160ms ease both;
+  }
+  ::view-transition-new(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    animation: page-in 340ms var(--ease-ink) 60ms both;
+  }
+  ::view-transition-old(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    --page-shift: -48px;
+  }
+  ::view-transition-new(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    --page-shift: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--page-shift, 0));
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--page-shift, 0));
   }
 }
 

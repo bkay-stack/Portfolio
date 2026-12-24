@@ -16,7 +16,7 @@ export type Profile = {
   headline: { lead: string; emphasis: string };
   /** Leave out until confirmed. The navbar then adds "Available". */
   available?: boolean;
-  /** Leave out until confirmed. The contact page leads with it when set. */
+  /** Leave out until confirmed. The contact page shows it as the main button. */
   email?: string;
   codingSince: number;
   about: string;
@@ -26,6 +26,11 @@ export type Intro = {
   headline: { lead: string; emphasis: string };
   text: string;
   tags: { label: string; highlight?: boolean }[];
+};
+
+export type Contact = {
+  headline: { lead: string; emphasis: string };
+  text: string;
 };
 
 export type Project = {
@@ -63,5 +68,6 @@ export type Experience = {
 export type SkillGroup = {
   title: string;
   skills: string[];
-  learning?: boolean;
+  /** Fills the group's keys in, so your main skills stand out. */
+  core?: boolean;
 };

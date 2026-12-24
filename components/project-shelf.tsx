@@ -1,7 +1,6 @@
-import Link from "next/link";
-
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
+import { SiteLink } from "@/components/site-link";
 import { projects } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
@@ -33,14 +32,14 @@ export function ProjectShelf() {
                   {project.stack.join(" · ")}
                 </p>
               )}
-              <Link
+              <SiteLink
                 href="/contact"
                 aria-label={`Ask about ${project.title}`}
                 /* The link covers the whole card, so the card is the button. */
                 className="ml-auto rounded-sm py-1 text-primary underline-offset-4 outline-offset-2 after:absolute after:inset-0 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
               >
                 Ask about build
-              </Link>
+              </SiteLink>
             </div>
           </article>
         ))}
