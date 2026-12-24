@@ -14,8 +14,8 @@ export type Profile = {
   location: string;
   city: string;
   headline: { lead: string; emphasis: string };
-  /** Leave out until confirmed. The "Available" pills only show when set. */
-  availability?: string;
+  /** Leave out until confirmed. The navbar then adds "Available". */
+  available?: boolean;
   /** Leave out until confirmed. The contact page leads with it when set. */
   email?: string;
   codingSince: number;
@@ -26,12 +26,6 @@ export type Intro = {
   headline: { lead: string; emphasis: string };
   text: string;
   tags: { label: string; highlight?: boolean }[];
-};
-
-export type HeroFact = {
-  label: string;
-  value: string;
-  highlight?: boolean;
 };
 
 export type Project = {

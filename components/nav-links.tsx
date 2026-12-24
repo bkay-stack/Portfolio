@@ -29,7 +29,7 @@ export function NavLinks() {
             href={link.href}
             aria-current={isActive ? (section ? "location" : "page") : undefined}
             className={cn(
-              "type-label rounded-full px-2 py-2 uppercase transition-colors duration-120 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:px-4 md:py-1",
+              "type-label rounded-full px-2 py-2 uppercase transition-[color,background-color,scale] duration-120 motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:px-4 md:py-1",
               isActive
                 ? "bg-primary text-primary-foreground"
                 : "hover:bg-secondary",

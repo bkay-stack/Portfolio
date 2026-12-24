@@ -22,12 +22,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label="Switch between light and dark"
       onClick={toggleTheme}
       className={cn(
-        "rounded-full border-ink bg-card dark:border-ink dark:bg-card",
+        "press-ink relative rounded-full border-ink [--ink-depth:0px] bg-card dark:border-ink dark:bg-card",
         className,
       )}
     >
-      <Moon aria-hidden="true" className="dark:hidden" />
-      <Sun aria-hidden="true" className="hidden dark:block" />
+      <Moon aria-hidden="true" className="theme-icon theme-icon-moon" />
+      <Sun aria-hidden="true" className="theme-icon theme-icon-sun" />
     </Button>
   );
 }

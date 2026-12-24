@@ -14,11 +14,11 @@ export function Intro() {
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-8 md:py-6">
         <Link
           href="/portfolio"
-          className="type-title inline-flex items-center gap-2 rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+          className="logo-ink type-title inline-flex items-center gap-2 rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
         >
           <span
             aria-hidden="true"
-            className="type-label inline-flex size-8 items-center justify-center rounded-sm border border-ink bg-card text-primary"
+            className="press-ink type-label inline-flex size-8 items-center justify-center rounded-sm border border-ink bg-card text-primary [--ink-depth:0px]"
           >
             {profile.name.charAt(0)}
           </span>
@@ -43,7 +43,7 @@ export function Intro() {
             href="/contact"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "rounded-sm border-ink bg-card px-4 font-mono text-xs tracking-[0.8px] duration-120 hover:bg-secondary dark:border-ink dark:bg-card dark:hover:bg-secondary",
+              "press-ink rounded-sm border-ink bg-card px-4 font-mono text-xs tracking-[0.8px] [--ink-depth:0px] hover:bg-secondary dark:border-ink dark:bg-card dark:hover:bg-secondary",
             )}
           >
             Contact me
@@ -52,9 +52,9 @@ export function Intro() {
       </header>
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center md:px-8 md:py-16">
-        <div className="flex max-w-3xl flex-col items-center gap-6">
+        <div className="rise-group flex max-w-3xl flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-2">
-            <div className="border border-ink bg-card p-1 shadow-[3px_3px_0_var(--ink-shadow)]">
+            <div className="press-ink tilt-ink border border-ink bg-card p-1 [--ink-depth:3px]">
               <Image
                 src="/images/kevin-avatar.png"
                 alt={`Illustrated portrait of ${profile.name}`}

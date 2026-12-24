@@ -29,9 +29,10 @@ export function TechStack() {
                 <li
                   key={skill}
                   className={cn(
-                    "type-label-lg rounded-sm border px-4 py-2",
+                    "press-ink type-label-lg rounded-sm border px-4 py-2 select-none",
                     !group.learning &&
-                      "border-ink bg-muted shadow-[2px_2px_0_var(--ink-shadow)]",
+                      "border-ink bg-muted",
+                    group.learning && "[--ink-depth:0px]",
                     group.learning &&
                       (index === 0
                         ? "border-highlight bg-accent text-accent-foreground"

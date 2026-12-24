@@ -1,0 +1,164 @@
+/*
+ * Motion for the retro anime theme. Everything here is CSS only.
+ * These rules sit outside Tailwind's layers on purpose, so they win over the
+ * transitions built into the shadcn button.
+ */
+:root {
+  --ease-ink: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/*
+ * An inked piece that lifts off the page on hover and sinks into its hard
+ * shadow on press. Set --ink-depth to the size of the resting shadow.
+ */
+.press-ink {
+  --tw-shadow: var(--ink-depth, 2px) var(--ink-depth, 2px) 0 var(--ink-shadow);
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  transition:
+    translate 160ms var(--ease-ink),
+    rotate 160ms var(--ease-ink),
+    box-shadow 160ms var(--ease-ink),
+    color 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Icons that lean the way they point, and small drawn details. */
+.nudge-icon svg,
+.wiggle-art {
+  transition:
+    translate 200ms var(--ease-ink),
+    rotate 200ms var(--ease-ink);
+}
+
+/* Both theme icons share one spot and trade places. */
+.theme-icon {
+  position: absolute;
+  transition:
+    opacity 200ms ease,
+    rotate 300ms var(--ease-ink),
+    scale 300ms var(--ease-ink);
+}
+.theme-icon-moon,
+.dark .theme-icon-sun {
+  opacity: 1;
+}
+.theme-icon-sun,
+.dark .theme-icon-moon {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .press-ink:hover {
+    --tw-shadow: calc(var(--ink-depth, 2px) + 2px)
+      calc(var(--ink-depth, 2px) + 2px) 0 var(--ink-shadow);
+  }
+}
+
+.press-ink:active {
+  --tw-shadow: 0 0 0 var(--ink-shadow);
+  transition-duration: 100ms;
+}
+
+/* Movement is only for visitors who have not asked for less of it. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .press-ink:active {
+    translate: max(var(--ink-depth, 2px), 1px) max(var(--ink-depth, 2px), 1px);
+  }
+
+  .theme-icon-sun {
+    rotate: -90deg;
+    scale: 0.6;
+  }
+  .dark .theme-icon-sun {
+    rotate: 0deg;
+    scale: 1;
+  }
+  .dark .theme-icon-moon {
+    rotate: 90deg;
+    scale: 0.6;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .press-ink:hover:not(:active) {
+      translate: -2px -2px;
+    }
+    .tilt-ink:hover {
+      rotate: -2deg;
+    }
+
+    .nudge-icon:hover .lucide-arrow-right {
+      translate: 3px 0;
+    }
+    .nudge-icon:hover .lucide-arrow-left {
+      translate: -3px 0;
+    }
+    .nudge-icon:hover .lucide-arrow-up-right {
+      translate: 2px -2px;
+    }
+    .nudge-icon:hover .lucide-mail {
+      rotate: -8deg;
+    }
+
+    .press-ink:hover .wiggle-art {
+      rotate: -1.5deg;
+    }
+    .logo-ink:hover .wiggle-art {
+      rotate: 45deg;
+    }
+  }
+
+  /* The first screen settles in, one piece after another. */
+  .rise-group > * {
+    animation: rise-in 500ms var(--ease-ink) backwards;
+  }
+  .rise-group > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .rise-group > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  /* A small wave from the "Hey!" tag once the hero has settled. */
+  .wave-once {
+    animation: wave 700ms ease-in-out 600ms;
+  }
+
+  /*
+   * Sections ease in as they scroll into view. The scroll position drives it,
+   * so nothing waits on JavaScript. Older browsers simply show the content.
+   */
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .reveal-group > * {
+        animation: rise-in linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0px entry 160px;
+      }
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes wave {
+  25% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
