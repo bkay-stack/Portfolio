@@ -39,13 +39,10 @@ export const metadata: Metadata = {
 // Runs before the first paint so a dark visitor never sees a light flash.
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()`;
 
-// A reload shows all the text at once. Set to true to bring its entrance back.
-const animateOnReload = false;
-
 // Marks the first load, so the entrance plays once and page changes only slide.
 // The text waits until the page has been drawn, which gets the page on screen
-// sooner.
-const arrivalScript = `(function(d,f){var n=performance.getEntriesByType("navigation")[0];if(!${animateOnReload}&&n&&n.type==="reload")return;d.arriving="wait";f(function(){f(function(){if(d.arriving)d.arriving="go"})});setTimeout(function(){delete d.arriving},2000)})(document.documentElement.dataset,requestAnimationFrame)`;
+// sooner. Chrome can show its own dark background for as long as that takes.
+const arrivalScript = `(function(d,f){d.arriving="wait";f(function(){f(function(){if(d.arriving)d.arriving="go"})});setTimeout(function(){delete d.arriving},2000)})(document.documentElement.dataset,requestAnimationFrame)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
