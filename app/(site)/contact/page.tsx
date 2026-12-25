@@ -6,7 +6,7 @@ import { profile } from "@/constants";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Get in touch with ${profile.name}, a frontend engineer in ${profile.city}.`,
+  description: `Get in touch with ${profile.name}, a frontend engineer in ${profile.location}.`,
 };
 
 export default function ContactPage() {

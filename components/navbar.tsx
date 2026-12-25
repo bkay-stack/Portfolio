@@ -2,7 +2,6 @@ import { NavLinks } from "@/components/nav-links";
 import { OpenToWork } from "@/components/open-to-work";
 import { SiteLink } from "@/components/site-link";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Badge } from "@/components/ui/badge";
 import { profile } from "@/constants";
 
 export function Navbar() {
@@ -23,12 +22,6 @@ export function Navbar() {
         <NavLinks />
 
         <div className="flex items-center gap-2">
-          <Badge
-            variant="outline"
-            className="type-label hidden h-auto bg-card px-4 py-1 uppercase lg:inline-flex"
-          >
-            {profile.city}
-          </Badge>
           <OpenToWork />
           <ThemeToggle />
         </div>

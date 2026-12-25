@@ -15,7 +15,6 @@ export type Profile = {
   name: string;
   role: string;
   location: string;
-  city: string;
   headline: Headline;
   /** Shows "Open to work" in the navbar. */
   available?: boolean;
@@ -24,13 +23,7 @@ export type Profile = {
   about: string;
 };
 
-export type TechName =
-  | "TypeScript"
-  | "React"
-  | "Next.js"
-  | "Tailwind"
-  | "PostgreSQL"
-  | "Vercel";
+export type TechName = "TypeScript" | "React" | "Next.js";
 
 export type Intro = {
   headline: Headline;
