@@ -11,7 +11,7 @@ import { profile } from "@/constants";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: `Projects, skills and experience of ${profile.name}, a frontend engineer in ${profile.city}.`,
+  description: `Projects, skills and experience of ${profile.name}, a frontend engineer in ${profile.location}.`,
 };
 
 export default function PortfolioPage() {

@@ -8,9 +8,7 @@ import { Paragraph } from "@/components/paragraph";
 import { SiteLink } from "@/components/site-link";
 import { TechKeys } from "@/components/tech-keys";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { buttonVariants } from "@/components/ui/button";
 import { intro, introLinks, profile } from "@/constants";
-import { cn } from "@/lib/utils";
 
 export function Intro() {
   return (
@@ -44,15 +42,6 @@ export function Intro() {
         <div className="flex items-center gap-2">
           <OpenToWork className="rounded-sm" />
           <ThemeToggle className="rounded-sm" />
-          <SiteLink
-            href="/contact"
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "press-ink hidden rounded-sm border-ink bg-card px-4 font-mono text-xs tracking-[0.8px] [--ink-depth:0px] hover:bg-secondary dark:border-ink dark:bg-card dark:hover:bg-secondary lg:inline-flex",
-            )}
-          >
-            Contact me
-          </SiteLink>
         </div>
       </header>
 
@@ -60,7 +49,9 @@ export function Intro() {
         <div className="flex max-w-3xl flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-2">
             <Avatar className="size-26.5 md:size-30.5" />
-            <p className="type-label text-muted-foreground">{profile.name}</p>
+            <p className="type-label text-muted-foreground">
+              {profile.name} · {profile.role}
+            </p>
           </div>
 
           <div className="flex flex-col items-center gap-4">

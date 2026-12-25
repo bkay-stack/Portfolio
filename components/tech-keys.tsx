@@ -1,9 +1,8 @@
-import { Database } from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { TechName } from "@/types";
 
-/** Small drawn logos. Next.js and Vercel follow the text colour. */
+/** Small drawn logos. Next.js follows the text colour. */
 const icons: Record<TechName, ReactNode> = {
   TypeScript: (
     <svg viewBox="0 0 24 24">
@@ -35,17 +34,6 @@ const icons: Record<TechName, ReactNode> = {
       />
     </svg>
   ),
-  Tailwind: (
-    <svg viewBox="0 0 24 24" fill="#06b6d4">
-      <path d="M12 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12 4.8zM6 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C7.666 17.818 9.027 19.2 12 19.2c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6 12z" />
-    </svg>
-  ),
-  PostgreSQL: <Database color="#4a86b8" />,
-  Vercel: (
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2.5 23 21.5H1z" />
-    </svg>
-  ),
 };
 
 /** The main tools as a row of keycaps that tap one after another. */
@@ -53,12 +41,12 @@ export function TechKeys({ names }: { names: TechName[] }) {
   return (
     <ul
       aria-label="Main tools"
-      className="flex flex-wrap items-center justify-center gap-3 md:gap-4"
+      className="flex flex-wrap items-center justify-center gap-2 md:gap-4"
     >
       {names.map((name, index) => (
         <li
           key={name}
-          className="tech-key press-ink type-label-lg flex items-center gap-2 rounded-md border border-ink bg-card cursor-pointer px-3 py-2 select-none [--ink-depth:3px] md:px-4 [&_svg]:size-5"
+          className="tech-key press-ink type-label md:type-label-lg flex cursor-pointer items-center gap-2 rounded-sm border border-ink bg-card px-2.5 py-2 select-none [--ink-depth:2px] md:px-4 [&_svg]:size-4 md:[&_svg]:size-5"
           style={{ animationDelay: `${800 + index * 100}ms` }}
         >
           <span aria-hidden="true">{icons[name]}</span>

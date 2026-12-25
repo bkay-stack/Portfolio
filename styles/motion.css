@@ -168,16 +168,9 @@
     transition: clip-path 300ms var(--ease-ink);
   }
 
-  /* The keycaps sit a little crooked, and tap twice along the row. */
+  /* The keycaps tap once along the row. */
   .tech-key {
-    rotate: -2deg;
-    animation: key-tap 1600ms var(--ease-ink) 2;
-  }
-  .tech-key:nth-child(even) {
-    rotate: 2deg;
-  }
-  .tech-key:hover {
-    rotate: 0deg;
+    animation: key-tap 1600ms var(--ease-ink);
   }
   .tech-key svg {
     transition:

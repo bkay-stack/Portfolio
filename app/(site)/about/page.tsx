@@ -7,7 +7,7 @@ import { profile } from "@/constants";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${profile.name} is a frontend engineer in ${profile.city} with a systems mindset, building with React, Next.js and TypeScript.`,
+  description: `${profile.name} is a frontend engineer in ${profile.location} with a systems mindset, building with React, Next.js and TypeScript.`,
 };
 
 export default function AboutPage() {

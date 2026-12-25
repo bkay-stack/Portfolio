@@ -1,6 +1,6 @@
 # Kevin's portfolio
 
-The personal site of Kevin, a frontend engineer in Benin City, Nigeria. It has a retro anime look: warm paper, ink outlines, hard shadows and keyboard-style skill keys.
+The personal site of Kevin, a frontend engineer in Nigeria. It has a retro anime look: warm paper, ink outlines, hard shadows and keyboard-style skill keys.
 
 ![Link preview: Kevin, Frontend Engineer. From Interface To Database, I Build Products That Last.](app/opengraph-image.png)
 

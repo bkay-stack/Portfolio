@@ -15,8 +15,7 @@ import type {
 export const profile: Profile = {
   name: "Kevin",
   role: "Frontend Engineer",
-  location: "Benin City, Nigeria",
-  city: "Benin City",
+  location: "Nigeria",
   headline: {
     lead: "Building Thoughtful Products,",
     emphasis: "One Line at a Time",
@@ -39,7 +38,7 @@ export const intro: Intro = {
     "I design clean interfaces, write secure code and solve problems at the root. Always curious, always building something better.",
   ],
   // A new name also needs a logo in components/tech-keys.tsx.
-  stack: ["TypeScript", "React", "Next.js", "Tailwind", "PostgreSQL", "Vercel"],
+  stack: ["TypeScript", "React", "Next.js"],
 };
 
 export const about: About = {
