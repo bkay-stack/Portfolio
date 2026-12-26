@@ -42,7 +42,11 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t===
 // Marks the first load, so the entrance plays once and page changes only slide.
 // The text waits until the page has been drawn, which gets the page on screen
 // sooner. Chrome can show its own dark background for as long as that takes.
-const arrivalScript = `(function(d,f){d.arriving="wait";f(function(){f(function(){if(d.arriving)d.arriving="go"})});setTimeout(function(){delete d.arriving},2000)})(document.documentElement.dataset,requestAnimationFrame)`;
+// The landing page also plays its loading intro, once a visit: it starts
+// to fade at 4.4s, the text rises at 4.7s, and it is gone at 5s. A click, tap or
+// key skips it. The last timer clears everything, so the intro can never stay
+// over the page. Its steps are timed in styles/motion.css.
+const arrivalScript = `(function(d,f,t){var hold=0;try{if(location.pathname==="/"&&!sessionStorage.getItem("intro")&&matchMedia("(prefers-reduced-motion: no-preference)").matches){sessionStorage.setItem("intro","seen");d.intro="wait";hold=4400}}catch(e){}d.arriving="wait";function go(){if(d.arriving)d.arriving="go"}function leave(){delete d.intro;go()}f(function(){f(function(){if(!d.intro)return go();d.intro="play";t(go,hold+300);t(leave,hold+600);addEventListener("pointerdown",leave,{once:true});addEventListener("keydown",leave,{once:true})})});t(function(){delete d.intro;delete d.arriving},hold?7500:2000)})(document.documentElement.dataset,requestAnimationFrame,setTimeout)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

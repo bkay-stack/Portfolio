@@ -27,6 +27,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Shown only while the script in app/layout.tsx plays it. */
+.loading-intro {
+  display: none;
+}
+
 /* Lets each word move by itself. */
 .rise-word {
   display: inline-block;
@@ -163,6 +168,44 @@
     }
   }
 
+  /*
+   * The loading intro: dots spread from the center, a sheet of grid paper opens
+   * over them, and the name is set on it and framed like a selected layer.
+   */
+  @media screen {
+    [data-intro] .loading-intro {
+      display: grid;
+    }
+  }
+  [data-intro="wait"] .loading-intro > * {
+    visibility: hidden;
+  }
+  [data-intro="play"] .loading-intro {
+    animation: intro-out 600ms var(--ease-ink) 4400ms both;
+  }
+  .intro-dots {
+    background: radial-gradient(var(--primary) 1.5px, transparent 2px) center /
+      24px 24px;
+    animation: intro-dots 1400ms var(--ease-soft) both;
+  }
+  .intro-sheet {
+    --grid-line: color-mix(in srgb, var(--primary) 14%, transparent);
+    animation: intro-sheet 1200ms cubic-bezier(0.77, 0, 0.175, 1) 900ms both;
+  }
+  .intro-name {
+    animation: rise-in 700ms var(--ease-ink) 1900ms both;
+  }
+  .intro-frame {
+    animation: intro-frame 500ms var(--ease-ink) 2600ms both;
+  }
+  .intro-note {
+    animation: rise-in 500ms var(--ease-ink) 3200ms both;
+  }
+  /* The keycaps save their tap for when they can be seen. */
+  [data-intro] .tech-key {
+    animation-play-state: paused;
+  }
+
   /* The highlight glides between the navbar links. */
   .nav-highlight {
     transition: clip-path 300ms var(--ease-ink);
@@ -286,6 +329,37 @@
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@keyframes intro-dots {
+  from {
+    clip-path: circle(0);
+  }
+  to {
+    clip-path: circle(75%);
+  }
+}
+
+@keyframes intro-sheet {
+  from {
+    clip-path: inset(50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes intro-frame {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0;
   }
 }
 

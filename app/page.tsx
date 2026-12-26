@@ -1,10 +1,14 @@
 import { Intro } from "@/components/intro";
+import { LoadingIntro } from "@/components/loading-intro";
 import { PageTransition } from "@/components/page-transition";
 
 export default function IntroPage() {
   return (
-    <PageTransition>
-      <Intro />
-    </PageTransition>
+    <>
+      <LoadingIntro />
+      <PageTransition>
+        <Intro />
+      </PageTransition>
+    </>
   );
 }
