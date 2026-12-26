@@ -49,6 +49,9 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Makes a production build      |
 | `npm run start` | Serves the production build   |
 | `npm run lint`  | Checks the code with ESLint   |
+| `npm run test`  | Tests the site in a browser   |
+
+The tests use [Playwright](https://playwright.dev) and need its browsers once: `npx playwright install`. They build the site, then check every page, the loading intro and the moving portrait in Chrome's and Safari's engines, at desktop and phone sizes.
 
 ## Project structure
 
@@ -58,6 +61,7 @@ components/   The sections and shared pieces of each page
 constants/    The site's words, links, projects and skills
 hooks/        Tracks which section is being read
 styles/       Motion, and the color, type and radius tokens
+tests/        Browser tests for the pages and the loading intro
 types/        The shape of the content in constants/
 ```
 
