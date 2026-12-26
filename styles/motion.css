@@ -6,6 +6,7 @@
 :root {
   --ease-ink: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-soft: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-glide: cubic-bezier(0.645, 0.045, 0.355, 1);
   /* Short and long pages line up, so nothing jumps sideways between them. */
   scrollbar-gutter: stable;
 }
@@ -180,27 +181,76 @@
   [data-intro="wait"] .loading-intro > * {
     visibility: hidden;
   }
-  [data-intro="play"] .loading-intro {
-    animation: intro-out 600ms var(--ease-ink) 4400ms both;
-  }
   .intro-dots {
     background: radial-gradient(var(--primary) 1.5px, transparent 2px) center /
       24px 24px;
-    animation: intro-dots 1400ms var(--ease-soft) both;
+    animation: intro-dots 1500ms var(--ease-soft) both;
   }
   .intro-sheet {
+    animation: intro-sheet 1300ms var(--ease-glide) 700ms both;
+  }
+  /* The grid keeps gliding by one square, so the sheet never sits still. */
+  .intro-grid {
     --grid-line: color-mix(in srgb, var(--primary) 14%, transparent);
-    animation: intro-sheet 1200ms cubic-bezier(0.77, 0, 0.175, 1) 900ms both;
+    animation: intro-grid 4300ms linear 700ms both;
   }
-  .intro-name {
-    animation: rise-in 700ms var(--ease-ink) 1900ms both;
+  /* Everything on the sheet drifts closer the whole time. */
+  .intro-box {
+    animation: intro-box 3400ms linear 1600ms both;
   }
+  /* The letters swing up one by one, then a wave runs along the row. */
+  .intro-letter {
+    transform-origin: 0 100%;
+    animation:
+      intro-letter 900ms var(--ease-soft) calc(1600ms + var(--letter) * 80ms)
+        backwards,
+      intro-wave 700ms ease-in-out calc(3200ms + var(--letter) * 70ms);
+  }
+  /* The pointer drags the frame open from the top left corner. */
   .intro-frame {
-    animation: intro-frame 500ms var(--ease-ink) 2600ms both;
+    animation: intro-frame 850ms var(--ease-glide) 2350ms both;
   }
+  .intro-pointer {
+    animation:
+      intro-pointer 850ms var(--ease-glide) 2350ms both,
+      fade-in 350ms ease 2050ms backwards;
+  }
+  /* The label settles in and types itself. */
   .intro-note {
-    animation: rise-in 500ms var(--ease-ink) 3200ms both;
+    animation: intro-note 450ms var(--ease-soft) 3050ms both;
   }
+  .intro-typed {
+    animation: intro-typed 700ms steps(var(--letters)) 3200ms both;
+  }
+  /*
+   * On the way out the name melts away first, then the sheet clears while the
+   * page underneath settles into place.
+   */
+  [data-intro="out"] .loading-intro {
+    animation: fade-out 900ms ease-in-out both;
+  }
+  [data-intro="out"] .intro-layers {
+    animation: fade-out 500ms ease-out both;
+  }
+  [data-intro="out"] main {
+    animation: intro-settle 900ms var(--ease-soft);
+  }
+  /*
+   * The landing page's portrait pops up as the intro clears, then floats with a
+   * slight sway. The pop uses scale and rotate, so it never fights the float.
+   */
+  .avatar-float {
+    animation:
+      avatar-float 2600ms ease-in-out infinite alternate,
+      avatar-sway 3700ms ease-in-out infinite alternate;
+  }
+  [data-intro="out"] .avatar-float {
+    animation:
+      avatar-float 2600ms ease-in-out infinite alternate,
+      avatar-sway 3700ms ease-in-out infinite alternate,
+      avatar-pop 900ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
   /* The keycaps save their tap for when they can be seen. */
   [data-intro] .tech-key {
     animation-play-state: paused;
@@ -335,6 +385,7 @@
 @keyframes intro-dots {
   from {
     clip-path: circle(0);
+    transform: scale(0.9);
   }
   to {
     clip-path: circle(75%);
@@ -350,14 +401,100 @@
   }
 }
 
-@keyframes intro-frame {
-  from {
-    opacity: 0;
-    transform: scale(1.08);
+@keyframes intro-grid {
+  to {
+    transform: translate(-32px, -32px);
   }
 }
 
-@keyframes intro-out {
+@keyframes intro-box {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(45%) rotate(10deg);
+  }
+}
+
+@keyframes intro-wave {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes intro-frame {
+  from {
+    clip-path: inset(-8px calc(100% + 8px) calc(100% + 8px) -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+
+@keyframes intro-pointer {
+  from {
+    transform: translate(-100%, -100%);
+  }
+}
+
+@keyframes intro-note {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes intro-typed {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes intro-settle {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes avatar-pop {
+  from {
+    scale: 0.8;
+    rotate: -8deg;
+  }
+}
+
+@keyframes avatar-float {
+  to {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes avatar-sway {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
   to {
     opacity: 0;
   }

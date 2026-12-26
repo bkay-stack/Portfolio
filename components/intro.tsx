@@ -48,7 +48,9 @@ export function Intro() {
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center md:px-8 md:py-8">
         <div className="flex max-w-3xl flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-2">
-            <Avatar className="size-26.5 md:size-30.5" />
+            <div className="avatar-float">
+              <Avatar className="size-26.5 md:size-30.5" />
+            </div>
             <p className="type-label text-muted-foreground">
               {profile.name} · {profile.role}
             </p>
