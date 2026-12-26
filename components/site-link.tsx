@@ -34,6 +34,7 @@ export function SiteLink({ href, onNavigate, ...props }: SiteLinkProps) {
           window.scrollTo({ top: window.scrollY, behavior: "instant" });
           // The next page slides in, so it skips the entrance of a first load.
           delete document.documentElement.dataset.arriving;
+          delete document.documentElement.dataset.intro;
         }
         scrollToSection();
       }}
