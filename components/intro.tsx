@@ -65,11 +65,11 @@ export function Intro() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-            <CtaLink href="/contact" className="px-8">
+          <div className="flex items-center justify-center gap-3 pt-1 sm:gap-4">
+            <CtaLink href="/contact" className="px-4 sm:px-8">
               Contact me
             </CtaLink>
-            <CtaLink href="/portfolio" variant="outline" className="px-8">
+            <CtaLink href="/portfolio" variant="outline" className="px-4 sm:px-8">
               See portfolio
               <ArrowRight aria-hidden="true" />
             </CtaLink>
