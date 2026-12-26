@@ -5,6 +5,10 @@ import { profile } from "@/constants";
 const cover = (page: Page) => page.locator(".loading-intro");
 const portrait = (page: Page) => page.locator(".avatar-float");
 
+/** The intro only listens for a click or key once it has started to move. */
+const introStarted = (page: Page) =>
+  expect(page.locator("html")).toHaveAttribute("data-intro", "play");
+
 /** Every word of the page's text has finished rising in. */
 async function expectTextShown(page: Page) {
   await expect
@@ -62,6 +66,7 @@ test.describe("loading intro", () => {
 
   test("plays again on a reload", async ({ page }) => {
     await page.goto("/");
+    await introStarted(page);
     await page.keyboard.press("Escape");
     await expect(cover(page)).toBeHidden();
     await page.reload();
@@ -73,7 +78,7 @@ test.describe("loading intro", () => {
     hasTouch,
   }) => {
     await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "play");
+    await introStarted(page);
     const button = await page
       .getByRole("main")
       .locator('a[href="/portfolio"]')
@@ -88,7 +93,7 @@ test.describe("loading intro", () => {
 
   test("a key press skips it", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "play");
+    await introStarted(page);
     await page.keyboard.press("Escape");
     await expect(cover(page)).toBeHidden({ timeout: 2_500 });
   });
@@ -105,7 +110,7 @@ test.describe("loading intro", () => {
 test.describe("portrait on the landing page", () => {
   test("pops up as the intro clears, then keeps floating", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "play");
+    await introStarted(page);
     await page.keyboard.press("Escape");
     await expect.poll(() => animations(page)).toContain("avatar-pop");
     await expect(cover(page)).toBeHidden();
