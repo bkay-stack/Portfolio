@@ -39,7 +39,7 @@ export function FeaturedProject() {
         )}
       </div>
 
-      <div className="flex flex-col gap-6 border border-ink bg-card p-4 shadow-[3px_3px_0_var(--ink-shadow)] sm:p-6 md:p-8">
+      <div className="flex cursor-pointer flex-col gap-6 border border-ink bg-card p-4 shadow-[3px_3px_0_var(--ink-shadow)] sm:p-6 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b pb-2">
           {project.liveUrl && (
             <p className="type-label inline-flex items-center gap-2">
@@ -79,7 +79,7 @@ export function FeaturedProject() {
       {project.notes && (
         <div className="grid auto-cols-fr gap-6 md:grid-flow-col">
           {project.notes.map((note) => (
-            <div key={note.title} className="flex flex-col gap-2 border bg-card p-6">
+            <div key={note.title} className="flex cursor-pointer flex-col gap-2 border bg-card p-6">
               <h3 className="type-title">{note.title}</h3>
               <Paragraph
                 text={note.text}

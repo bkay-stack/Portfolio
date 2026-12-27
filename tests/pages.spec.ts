@@ -26,6 +26,21 @@ for (const path of ["/", "/about", "/portfolio", "/contact"]) {
   });
 }
 
+for (const path of ["/", "/about", "/portfolio", "/contact"]) {
+  test(`${path} shows the hand cursor on boxes and images`, async ({ page }) => {
+    await page.goto(path);
+    const plain = await page
+      .locator("header, main")
+      .locator(".border.bg-card, img, [role=img]")
+      .evaluateAll((boxes) =>
+        boxes
+          .filter((box) => getComputedStyle(box).cursor !== "pointer")
+          .map((box) => box.outerHTML.slice(0, 120)),
+      );
+    expect(plain).toEqual([]);
+  });
+}
+
 test("the landing page buttons sit side by side", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("main");

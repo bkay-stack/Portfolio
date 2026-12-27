@@ -13,7 +13,7 @@ export function ExperienceTimeline() {
         title="The commits so far"
         tone="highlight"
       />
-      <ol className="divide-y border border-ink bg-card">
+      <ol className="cursor-pointer divide-y border border-ink bg-card">
         {experiences.map((item) => (
           <li
             key={item.title}

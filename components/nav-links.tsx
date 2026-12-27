@@ -76,7 +76,7 @@ export function NavLinks() {
       aria-label="Primary"
       className={cn(
         rowClass,
-        "relative order-last w-full rounded-full border border-ink bg-card md:order-none md:w-auto",
+        "relative order-last w-full cursor-pointer rounded-full border border-ink bg-card md:order-none md:w-auto",
       )}
     >
       {navLinks.map((link) => {

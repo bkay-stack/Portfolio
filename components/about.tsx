@@ -48,7 +48,7 @@ export function About() {
 
         <aside
           aria-labelledby="about-now"
-          className="press-ink flex flex-col items-start gap-3 border border-ink bg-card p-6 [--ink-depth:3px]"
+          className="press-ink flex cursor-pointer flex-col items-start gap-3 border border-ink bg-card p-6 [--ink-depth:3px]"
         >
           <p className="type-label text-highlight uppercase">
             Currently building
