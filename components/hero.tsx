@@ -14,7 +14,7 @@ export function Hero() {
     >
       <div className="flex flex-col items-center gap-6">
         <Avatar className="size-30.5 rounded-[1rem] md:size-34.5" />
-        <p className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 leading-6 shadow-[2px_2px_0_var(--ink-shadow)]">
+        <p className="inline-flex cursor-pointer items-center gap-2 rounded-full border bg-card px-4 py-1.5 leading-6 shadow-[2px_2px_0_var(--ink-shadow)]">
           <span className="wave-once type-label rounded-full bg-accent px-2 py-0.5 text-accent-foreground">
             Hey!
           </span>

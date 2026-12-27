@@ -10,7 +10,7 @@ export function Avatar({ className }: { className?: string }) {
     <ViewTransition name="avatar" share="morph" default="none">
       <div
         className={cn(
-          "press-ink tilt-ink border border-ink bg-card p-1 [--ink-depth:3px]",
+          "press-ink tilt-ink cursor-pointer border border-ink bg-card p-1 [--ink-depth:3px]",
           className,
         )}
       >

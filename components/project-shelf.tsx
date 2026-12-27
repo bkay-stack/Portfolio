@@ -16,7 +16,7 @@ export function ProjectShelf() {
         {shelf.map((project) => (
           <article
             key={project.title}
-            className="press-ink relative flex flex-col justify-between gap-4 border border-ink bg-card p-6 [--ink-depth:0px]"
+            className="press-ink relative flex cursor-pointer flex-col justify-between gap-4 border border-ink bg-card p-6 [--ink-depth:0px]"
           >
             <div className="flex flex-col gap-4">
               {project.art && <ShelfArt title={project.title} art={project.art} />}

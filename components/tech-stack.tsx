@@ -7,7 +7,7 @@ export function TechStack() {
   return (
     <Section id="stack">
       <SectionHeading eyebrow="Skills and expertise" title="Keys I reach for" />
-      <div className="divide-y border border-ink bg-card">
+      <div className="cursor-pointer divide-y border border-ink bg-card">
         {skillGroups.map((group) => (
           <div
             key={group.title}
