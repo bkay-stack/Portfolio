@@ -59,6 +59,8 @@ export type Project = {
   notes?: { title: string; text: string }[];
   /** Which decorative drawing the shelf card shows. */
   art?: "booking" | "forms";
+  /** Shows an "In progress" label. Remove it once the project is finished. */
+  inProgress?: boolean;
   liveUrl?: string;
   repoUrl?: string;
   featured?: boolean;

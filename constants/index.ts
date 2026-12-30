@@ -107,11 +107,20 @@ export const projects: Project[] = [
     ],
   },
   {
-    // TODO: add the stack, status, links and a fuller description.
     title: "Nextcut",
-    description: "A booking project.",
-    stack: [],
+    description:
+      "A barbershop website. Pick a service, a barber and a time in a four-step booking form, no account needed.",
+    stack: ["Next.js"],
     art: "booking",
+    // TODO: add "How I fixed it" in your own words.
+    notes: [
+      {
+        title: "What was tricky?",
+        text: "Motion. I hadn’t done it before. More to come.",
+      },
+    ],
+    inProgress: true,
+    liveUrl: "https://nextcut-xi.vercel.app",
   },
   {
     // TODO: add the stack, status, links and a fuller description.

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { navLinks, profile, socialLinks } from "@/constants";
+import { navLinks, profile, projects, socialLinks } from "@/constants";
 
 // The intro and the text animation have their own tests in intro.spec.ts.
 test.use({ contextOptions: { reducedMotion: "reduce" } });
@@ -58,6 +58,16 @@ test("the navbar leads to every page and section", async ({ page }) => {
     await expect(page).toHaveURL(link.href);
     const section = link.href.split("#")[1];
     if (section) await expect(page.locator(`#${section}`)).toBeInViewport();
+  }
+});
+
+test("projects with a live site open it in a new tab", async ({ page }) => {
+  await page.goto("/portfolio");
+  for (const project of projects) {
+    if (!project.liveUrl) continue;
+    const link = page.getByRole("link", { name: `Visit ${project.title}` });
+    await expect(link).toHaveAttribute("href", project.liveUrl);
+    await expect(link).toHaveAttribute("target", "_blank");
   }
 });
 

@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+
 import { Paragraph } from "@/components/paragraph";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
@@ -21,12 +23,28 @@ export function ProjectShelf() {
             <div className="flex flex-col gap-4">
               {project.art && <ShelfArt title={project.title} art={project.art} />}
               <div className="flex flex-col gap-1">
-                <h3 className="type-headline-md">{project.title}</h3>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h3 className="type-headline-md">{project.title}</h3>
+                  {project.inProgress && (
+                    <p className="type-label rounded-full border px-2 py-1 text-highlight">
+                      In progress
+                    </p>
+                  )}
+                </div>
                 <Paragraph
                   text={project.description}
                   className="type-body text-muted-foreground"
                 />
               </div>
+              {project.notes?.map((note) => (
+                <div key={note.title} className="flex flex-col gap-1">
+                  <h4 className="type-title">{note.title}</h4>
+                  <Paragraph
+                    text={note.text}
+                    className="type-body text-muted-foreground"
+                  />
+                </div>
+              ))}
             </div>
             <div className="type-label flex flex-wrap items-center justify-between gap-2 border-t pt-4">
               {project.stack.length > 0 && (
@@ -34,13 +52,28 @@ export function ProjectShelf() {
                   {project.stack.join(" · ")}
                 </p>
               )}
+              {/* The link covers the whole card, so the card is the button. */}
               <SiteLink
-                href="/contact"
-                aria-label={`Ask about ${project.title}`}
-                /* The link covers the whole card, so the card is the button. */
-                className="ml-auto rounded-sm py-1 text-primary underline-offset-4 outline-offset-2 after:absolute after:inset-0 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                {...(project.liveUrl
+                  ? {
+                      href: project.liveUrl,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    }
+                  : {
+                      href: "/contact",
+                      "aria-label": `Ask about ${project.title}`,
+                    })}
+                className="ml-auto inline-flex items-center gap-1 rounded-sm py-1 text-primary underline-offset-4 outline-offset-2 after:absolute after:inset-0 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
               >
-                Ask about build
+                {project.liveUrl ? (
+                  <>
+                    Visit {project.title}
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </>
+                ) : (
+                  "Ask about build"
+                )}
               </SiteLink>
             </div>
           </article>
